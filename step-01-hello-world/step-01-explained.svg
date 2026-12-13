@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200" font-family="Segoe UI, Arial, Helvetica, sans-serif">
+  <title>Step 01 explained in plain words</title>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L0,8 L11,4 z" fill="#1E6FD9"/>
+    </marker>
+    <style>
+      .h1 { font-size: 40px; font-weight: 700; fill: #FFFFFF; }
+      .h2 { font-size: 24px; font-weight: 700; fill: #0F3D73; }
+      .card-title { font-size: 22px; font-weight: 700; fill: #12263A; }
+      .body { font-size: 18px; fill: #3A4E63; }
+      .small { font-size: 15px; fill: #5A6B7E; }
+      .tiny { font-size: 14px; fill: #4A5E72; }
+      .answer { font-size: 24px; font-weight: 700; fill: #0E8A5F; }
+      .chip-title { font-size: 18px; font-weight: 700; fill: #12263A; }
+      .num { font-size: 20px; font-weight: 700; fill: #FFFFFF; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1600" height="1200" fill="#F5F8FC"/>
+
+  <!-- header -->
+  <rect x="0" y="0" width="1600" height="130" fill="#0F3D73"/>
+  <text x="60" y="72" class="h1">Step 01 — your first MCP server, explained simply</text>
+  <text x="60" y="106" fill="#BFD6F2" font-size="20">A “server” is just a program on the internet that an AI app can ask to do one small job.</text>
+
+  <!-- section 1 -->
+  <text x="60" y="190" class="h2">1. The big picture: one round trip</text>
+
+  <rect x="60" y="215" width="420" height="170" rx="16" fill="#FFFFFF" stroke="#C9D9EC" stroke-width="2"/>
+  <circle cx="92" cy="255" r="18" fill="#1E6FD9"/>
+  <text x="85" y="262" class="num">1</text>
+  <text x="122" y="262" class="card-title">You, in the chat</text>
+  <text x="92" y="306" class="body">Claude or ChatGPT is open.</text>
+  <text x="92" y="334" class="body">You type: “greet Adil”</text>
+  <text x="92" y="362" class="body">in normal language.</text>
+
+  <line x1="490" y1="300" x2="586" y2="300" stroke="#1E6FD9" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="538" y="285" class="small" text-anchor="middle">request</text>
+
+  <rect x="600" y="215" width="420" height="170" rx="16" fill="#FFFFFF" stroke="#C9D9EC" stroke-width="2"/>
+  <circle cx="632" cy="255" r="18" fill="#1E6FD9"/>
+  <text x="625" y="262" class="num">2</text>
+  <text x="662" y="262" class="card-title">Your server</text>
+  <text x="632" y="306" class="body">Runs on Cloudflare, always on.</text>
+  <text x="632" y="334" class="body">Name: learn-mcp-step-01</text>
+  <text x="632" y="362" class="body">The two tools live here.</text>
+
+  <line x1="1030" y1="300" x2="1126" y2="300" stroke="#1E6FD9" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="1078" y="285" class="small" text-anchor="middle">reply</text>
+
+  <rect x="1140" y="215" width="400" height="170" rx="16" fill="#FFFFFF" stroke="#C9D9EC" stroke-width="2"/>
+  <circle cx="1172" cy="255" r="18" fill="#1E6FD9"/>
+  <text x="1165" y="262" class="num">3</text>
+  <text x="1202" y="262" class="card-title">The answer</text>
+  <text x="1172" y="306" class="answer">“Hello, Adil!”</text>
+  <text x="1172" y="338" class="body">appears in the chat.</text>
+  <text x="1172" y="366" class="body">Nothing to install.</text>
+
+  <text x="60" y="420" class="small">Both arrows travel over HTTPS, the same way a website loads. The server forgets every request: each question gets a clean copy, so one person can never see another person’s data.</text>
+
+  <!-- section 2 -->
+  <text x="60" y="470" class="h2">2. What the server can do: two “tools”</text>
+
+  <rect x="60" y="495" width="710" height="200" rx="16" fill="#FFFFFF" stroke="#C9D9EC" stroke-width="2"/>
+  <rect x="84" y="519" width="110" height="34" rx="17" fill="#E8F1FD"/>
+  <text x="102" y="542" fill="#1E6FD9" font-size="18" font-weight="700">greet</text>
+  <text x="84" y="588" class="body">When someone says hello or asks for a greeting:</text>
+  <text x="84" y="620" class="small">The AI sends:  name = “Adil”</text>
+  <text x="84" y="664" class="answer">“Hello, Adil!”</text>
+
+  <rect x="800" y="495" width="740" height="200" rx="16" fill="#FFFFFF" stroke="#C9D9EC" stroke-width="2"/>
+  <rect x="824" y="519" width="120" height="34" rx="17" fill="#E8F1FD"/>
+  <text x="842" y="542" fill="#1E6FD9" font-size="18" font-weight="700">get_time</text>
+  <text x="824" y="588" class="body">When someone asks for the time or the date:</text>
+  <text x="824" y="620" class="small">The AI sends:  timezone = “Asia/Karachi”</text>
+  <text x="824" y="664" class="answer">Sunday, 13 December 2026 at 17:55 GMT+5</text>
+
+  <!-- section 3 -->
+  <text x="60" y="750" class="h2">3. What we did, in order</text>
+
+  <!-- chip 1 -->
+  <rect x="60" y="775" width="226" height="140" rx="14" fill="#FFFFFF" stroke="#C9D9EC" stroke-width="2"/>
+  <circle cx="86" cy="805" r="15" fill="#D97706"/>
+  <text x="80" y="811" class="num" font-size="17">1</text>
+  <text x="110" y="811" class="chip-title">Built</text>
+  <text x="80" y="846" class="tiny">two tools, written</text>
+  <text x="80" y="868" class="tiny">in TypeScript</text>
+
+  <!-- chip 2 -->
+  <rect x="306" y="775" width="226" height="140" rx="14" fill="#FFFFFF" stroke="#C9D9EC" stroke-width="2"/>
+  <circle cx="332" cy="805" r="15" fill="#D97706"/>
+  <text x="326" y="811" class="num" font-size="17">2</text>
+  <text x="356" y="811" class="chip-title">Tested</text>
+  <text x="326" y="846" class="tiny">4 checks passed</text>
+  <text x="326" y="868" class="tiny">on this computer</text>
+
+  <!-- chip 3 -->
+  <rect x="552" y="775" width="226" height="140" rx="14" fill="#FFFFFF" stroke="#C9D9EC" stroke-width="2"/>
+  <circle cx="578" cy="805" r="15" fill="#D97706"/>
+  <text x="572" y="811" class="num" font-size="17">3</text>
+  <text x="602" y="811" class="chip-title">Published</text>
+  <text x="572" y="846" class="tiny">one command put it</text>
+  <text x="572" y="868" class="tiny">on the internet</text>
+
+  <!-- chip 4 -->
+  <rect x="798" y="775" width="226" height="140" rx="14" fill="#FFFFFF" stroke="#C9D9EC" stroke-width="2"/>
+  <circle cx="824" cy="805" r="15" fill="#D97706"/>
+  <text x="818" y="811" class="num" font-size="17">4</text>
+  <text x="848" y="811" class="chip-title">Connected</text>
+  <text x="818" y="846" class="tiny">Claude and ChatGPT</text>
+  <text x="818" y="868" class="tiny">both see the tools</text>
+
+  <!-- chip 5 -->
+  <rect x="1044" y="775" width="226" height="140" rx="14" fill="#FFFFFF" stroke="#C9D9EC" stroke-width="2"/>
+  <circle cx="1070" cy="805" r="15" fill="#D97706"/>
+  <text x="1064" y="811" class="num" font-size="17">5</text>
+  <text x="1094" y="811" class="chip-title">Checked</text>
+  <text x="1064" y="846" class="tiny">the public address</text>
+  <text x="1064" y="868" class="tiny">answers correctly</text>
+
+  <!-- chip 6 -->
+  <rect x="1290" y="775" width="226" height="140" rx="14" fill="#FFFFFF" stroke="#C9D9EC" stroke-width="2"/>
+  <circle cx="1316" cy="805" r="15" fill="#D97706"/>
+  <text x="1310" y="811" class="num" font-size="17">6</text>
+  <text x="1340" y="811" class="chip-title">Saved</text>
+  <text x="1310" y="846" class="tiny">notes, pictures</text>
+  <text x="1310" y="868" class="tiny">and code on GitHub</text>
+
+  <!-- section 4 -->
+  <text x="60" y="972" class="h2">4. Words in plain English</text>
+
+  <rect x="60" y="995" width="350" height="125" rx="14" fill="#FFFFFF" stroke="#C9D9EC" stroke-width="2"/>
+  <text x="80" y="1026" class="chip-title" font-size="19">MCP</text>
+  <text x="80" y="1054" class="tiny">A standard plug. It lets an</text>
+  <text x="80" y="1075" class="tiny">AI app talk to your server.</text>
+
+  <rect x="430" y="995" width="350" height="125" rx="14" fill="#FFFFFF" stroke="#C9D9EC" stroke-width="2"/>
+  <text x="450" y="1026" class="chip-title" font-size="19">Server</text>
+  <text x="450" y="1054" class="tiny">A program on the internet,</text>
+  <text x="450" y="1075" class="tiny">always ready to answer.</text>
+
+  <rect x="800" y="995" width="350" height="125" rx="14" fill="#FFFFFF" stroke="#C9D9EC" stroke-width="2"/>
+  <text x="820" y="1026" class="chip-title" font-size="19">Tool</text>
+  <text x="820" y="1054" class="tiny">One small job the AI may</text>
+  <text x="820" y="1075" class="tiny">ask for, such as greet.</text>
+
+  <rect x="1170" y="995" width="350" height="125" rx="14" fill="#FFFFFF" stroke="#C9D9EC" stroke-width="2"/>
+  <text x="1190" y="1026" class="chip-title" font-size="19">Deploy</text>
+  <text x="1190" y="1054" class="tiny">Publishing your code so</text>
+  <text x="1190" y="1075" class="tiny">anyone can reach it by URL.</text>
+
+  <!-- footer -->
+  <rect x="0" y="1140" width="1600" height="60" fill="#0F3D73"/>
+  <text x="60" y="1177" fill="#FFFFFF" font-size="18">Live address:  https://learn-mcp-step-01.adil-mcp.workers.dev/mcp</text>
+  <text x="1540" y="1177" fill="#BFD6F2" font-size="15" text-anchor="end">Step 01 · Learn MCP bootcamp</text>
+</svg>

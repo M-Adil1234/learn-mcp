@@ -221,3 +221,40 @@ Pushed to `M-Adil1234/learn-mcp` (fork of `panaversity/learn-mcp`).
 - The same local server, copied forward into `step-02-tool-design/`.
 - Better tool design: names, descriptions and input schemas the model can use reliably.
 - No new accounts; still no auth and no database.
+
+---
+
+## 13. After syncing with the bootcamp repo
+
+On 13 December 2026 the fork was 45 commits behind `panaversity/learn-mcp`. A clean merge
+(no conflicts) brought `main` up to date and added steps 20–24. Two things changed in this
+step because of that merge, and both are recorded here honestly:
+
+1. **Screenshot names.** The checklist asks for `claude.png` and `chatgpt.png`, so both files
+   now exist under those exact names. They are the same images as
+   `claude_MCP_Server.png` and `chatgpt_MCP_Servr.png` (kept for history): each shows the
+   client's connector list with `greet` and `get_time` visible. They do **not** show a chat
+   reply produced by `greet`; that needs one extra screenshot per client, taken while the
+   model answers "Use the greet tool to greet Adil".
+2. **The step text moved from Wrangler to `cf` 1.0.** The rewritten README now scaffolds with
+   `npx cf init` and `cloudflare.config.ts`. This project was built with Wrangler 4.173.1 and
+   `wrangler.jsonc`, which deploys the same Worker to the same URL and produces the same
+   `serverInfo`; the checklist itself asks only for a working deployed `/mcp` URL. Rebuilding
+   on `cf` would change the file layout without changing what the server does, so it was left
+   as is and flagged instead of silently rewritten.
+
+### Final checklist state
+
+| Item | Status |
+|---|---|
+| Fork synced with the bootcamp repo | Done (merge, no conflicts) |
+| Code in `step-01-hello-world/`, pushed | Done |
+| No secrets committed | Done |
+| Deployed, `/mcp` works | Done (live check, 200, both tools) |
+| Works in Claude | Done (connector visible, both tools) |
+| Works in ChatGPT | Done (plugin visible, both tools) |
+| `claude.png` and `chatgpt.png` present | Done (content note in point 1 above) |
+| `NOTES.md` starts with the live URL | Done |
+| Three reflection lines | Done |
+| Tag `step-01-done` pushed | Done |
+| Bootcamp form | Left to the learner |

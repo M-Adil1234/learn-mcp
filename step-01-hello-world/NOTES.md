@@ -91,6 +91,15 @@ None in this step. Nothing to put in `.dev.vars`. If a key is added later, it go
 
 ## Reflection
 
-- What I learned:
-- What was hard, and how I got past it:
-- What I will learn next on my own:
+- What I learned: An MCP server is just a program on the internet that publishes a list of
+  tools; the AI app picks one tool, sends arguments as JSON, and gets a structured result back.
+  The handler is created once, but the server and its tools are rebuilt on every request, so
+  nothing leaks between callers.
+- What was hard, and how I got past it: Getting the server reachable was the hard part. The
+  Wrangler login kept timing out, and once deployed the new workers.dev address failed TLS
+  for a few minutes. I finished the login in one fresh browser tab (an old tab had a stale
+  one-time code), registered the account's workers.dev subdomain myself because Wrangler tried
+  to use the Worker name, and then waited for the certificate instead of redeploying.
+- What I will learn next on my own: How to design tools a model chooses reliably — clear
+  names, descriptions and input schemas — and then how auth and stored data work, so a server
+  can safely keep something between calls.

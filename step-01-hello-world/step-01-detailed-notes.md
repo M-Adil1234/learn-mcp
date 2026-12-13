@@ -207,12 +207,11 @@ Pushed to `M-Adil1234/learn-mcp` (fork of `panaversity/learn-mcp`).
 | Deployed to your own Cloudflare account, `/mcp` works | Done |
 | Server reachable from Claude | Done (connector `Adil-mcp MCP` visible) |
 | Server reachable from ChatGPT | Done (plugin `Adil MCP` visible) |
-| Screenshots committed | Done — but they show the **connector list**, not a `greet` call |
-| Screenshot of the model actually calling `greet` | **Still missing** (needs a chat where you type “greet Adil”) |
+| Screenshots committed as `claude.png` and `chatgpt.png` | Done — both show the model **calling `greet`** and the reply |
 | `NOTES.md` starts with the live URL | Done |
 | Tag `step-01-done` pushed | Done |
-| Three reflection lines in `NOTES.md` | **Still blank — write these yourself** |
-| Submitted through the bootcamp form | **Not done** |
+| Three reflection lines in `NOTES.md` | Done |
+| Submitted through the bootcamp form | **Not done — the learner submits it** |
 
 ---
 
@@ -230,12 +229,12 @@ On 13 December 2026 the fork was 45 commits behind `panaversity/learn-mcp`. A cl
 (no conflicts) brought `main` up to date and added steps 20–24. Two things changed in this
 step because of that merge, and both are recorded here honestly:
 
-1. **Screenshot names.** The checklist asks for `claude.png` and `chatgpt.png`, so both files
-   now exist under those exact names. They are the same images as
-   `claude_MCP_Server.png` and `chatgpt_MCP_Servr.png` (kept for history): each shows the
-   client's connector list with `greet` and `get_time` visible. They do **not** show a chat
-   reply produced by `greet`; that needs one extra screenshot per client, taken while the
-   model answers "Use the greet tool to greet Adil".
+1. **Screenshots.** The checklist asks for `claude.png` and `chatgpt.png` showing the model
+   calling `greet`. Both now do exactly that: Claude shows *"The greet tool returned:
+   \`Hello, Adil!\`"* after the prompt "Use the greet tool to greet Adil", and ChatGPT shows the
+   *Greeting Adil via MCP Tool* step with the reply *"Hello, Adil! Welcome! …"*. The earlier
+   connector-list images are kept beside them as `claude_MCP_Server.png` and
+   `chatgpt_MCP_Servr.png`.
 2. **The step text moved from Wrangler to `cf` 1.0.** The rewritten README now scaffolds with
    `npx cf init` and `cloudflare.config.ts`. This project was built with Wrangler 4.173.1 and
    `wrangler.jsonc`, which deploys the same Worker to the same URL and produces the same
@@ -251,9 +250,9 @@ step because of that merge, and both are recorded here honestly:
 | Code in `step-01-hello-world/`, pushed | Done |
 | No secrets committed | Done |
 | Deployed, `/mcp` works | Done (live check, 200, both tools) |
-| Works in Claude | Done (connector visible, both tools) |
-| Works in ChatGPT | Done (plugin visible, both tools) |
-| `claude.png` and `chatgpt.png` present | Done (content note in point 1 above) |
+| Works in Claude | Done — `greet` called from a chat, reply `Hello, Adil!` |
+| Works in ChatGPT | Done — `greet` called from a chat, reply `Hello, Adil! Welcome! …` |
+| `claude.png` and `chatgpt.png` present | Done — both show the `greet` call |
 | `NOTES.md` starts with the live URL | Done |
 | Three reflection lines | Done |
 | Tag `step-01-done` pushed | Done |

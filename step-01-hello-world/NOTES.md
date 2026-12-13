@@ -75,6 +75,8 @@ The same commands work against the live URL if the base URL is swapped.
 | Live `tools/list` | Both tools, `serverInfo` = `learn-mcp-step-01` 1.0.0 |
 | Live `greet` | `Hello, Adil!` |
 | Live `get_time` | Correct Asia/Karachi time |
+| Claude with the live connector (`claude.png`) | `The greet tool returned: "Hello, Adil!"` |
+| ChatGPT with the live connector (`chatgpt.png`) | `Greeting Adil via MCP Tool` → `Hello, Adil! Welcome! ...` |
 
 ## Connecting clients
 

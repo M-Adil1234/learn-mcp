@@ -84,6 +84,24 @@ describe("learn-mcp-step-01", () => {
 		});
 	});
 
+	it("shows a status page to a browser but keeps the protocol for a client", async () => {
+		const browser = await SELF.fetch(ENDPOINT, { headers: { accept: "text/html" } });
+		expect(browser.status).toBe(200);
+		expect(browser.headers.get("content-type")).toContain("text/html");
+		expect(await browser.text()).toContain("learn-mcp-step-01");
+
+		const client = await SELF.fetch(ENDPOINT, {
+			headers: { accept: "application/json" },
+		});
+		expect(client.headers.get("content-type")).not.toContain("text/html");
+	});
+
+	it("redirects a trailing slash to /mcp", async () => {
+		const response = await SELF.fetch("https://example.com/mcp/", { redirect: "manual" });
+		expect(response.status).toBe(308);
+		expect(response.headers.get("location")).toBe("https://example.com/mcp");
+	});
+
 	it("rejects an empty name", async () => {
 		const { body } = await rpc("tools/call", {
 			name: "greet",

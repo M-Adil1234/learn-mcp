@@ -1,69 +1,74 @@
-# Step 03 — how to attach a resource and run the prompt in the clients
+# Step 03 — Client test record and how to repeat
 
 Live endpoint: `https://learn-mcp-step-03.adil-mcp.workers.dev/mcp`
-(no sign-in yet; reconnect or add the connector again if the client still shows step 02).
 
-Two seed notes are already in `learn-mcp-step-03-notes`, both about Ali at Karachi Foods:
+The learner tested the server in Claude and ChatGPT on 17 December 2026, and the prompt
+primitive was checked in the MCP Inspector because the captured client screens did not show a
+named `summarize_notes` prompt control.
+
+## What was tested
+
+| Client | What happened | Screenshots |
+|---|---|---|
+| Claude | The note was attached as `@Call note for Karachi Foods` (connector used). In another chat, “Summarize my notes about Karachi Foods.” made Claude call `List account notes` with Company = Karachi Foods and summarise the notes. | `claude.png`, `claude-2.png` |
+| ChatGPT | Asking to open the “Call note for Karachi Foods” connector showed `Retrieving Karachi Foods Call Note`, `Call note opened successfully`, and the note card. “Summarize my notes about Karachi Foods.” showed `Listed Karachi Foods account notes`, 4 notes found, and a full summary. | `chatgpt.png`, `chatgpt-2.png`, `chatgpt-3.png` |
+| MCP Inspector 2.19.0 | Connected to the live URL with Streamable HTTP; listed 4 resource URIs and the `note://{id}` template, previewed a note via `resources/read`, then selected `summarize_notes` with `tag = Karachi Foods` and ran `Get Prompt`. | `inspector-resource.png`, `inspector-prompt.png`, `inspector-prompt-result.png` |
+
+### How each client showed the primitives
+
+- **Claude** showed the resource as an `@Call note for Karachi Foods` mention and showed the
+  notes summary through the `List account notes` tool call. Its captured flow did not show the
+  named `summarize_notes` prompt being picked.
+- **ChatGPT** showed resource retrieval as a note card (`Call note opened successfully`) and
+  showed notes summaries via its connector. It did not show a named-prompt menu or
+  `summarize_notes` control in these captures.
+- **MCP Inspector** covered the prompt proof: the prompt form with `tag = Karachi Foods` and
+  the returned messages telling the model to use `list_notes`, `get_note` and `note://<id>`
+  with `resources/read`.
+
+## Notes available for attaching
+
+`learn-mcp-step-03-notes` held four notes at the final check:
 
 - `note://c9566854-4317-4e69-b072-e8952b6f2c6f` — Call note for Karachi Foods
   ("Called Ali at Karachi Foods. He wants a price list by Friday.")
 - `note://7ee04bb6-6f8b-485b-b60f-0a61c6725f11` — Email note for Karachi Foods
   ("Live SSE check: asked for the December price list.")
+- `note://28028898-fc99-4e84-8461-2033dc4551eb` — Call note for Karachi Foods
+  ("Call with Karachi Foods.")
+- `note://08e370b3-8d20-499c-9941-acbf7959c006` — Call note for Karachi Foods
+  ("Called Ali at Karachi Foods. He wants a price list by Friday.")
 
-## What the checklist needs in the screenshots
+## How to repeat
 
-Committed in this folder:
+### Claude
 
-- `claude.png` — Claude showing **a note attached as a resource** and **`summarize_notes`
-  being run** (add `claude-2.png` if the two don't fit in one view).
-- `chatgpt.png` — the same in ChatGPT, or the **MCP Inspector** where ChatGPT does not show
-  resources or prompts yet (add `chatgpt-2.png` if needed).
-- Crop out your email address or any other private detail before sending them.
+1. Open the step-03 connector settings and make sure
+   `https://learn-mcp-step-03.adil-mcp.workers.dev/mcp` is connected.
+2. Type `@` and choose **Call note for Karachi Foods**, or send
+   “Summarize my notes about Karachi Foods.”
+3. If your Claude build shows prompts, type `/` or open the connector prompt menu and choose
+   **Summarize my notes** (`summarize_notes`), optionally with tag `Karachi Foods`.
 
-## claude.ai and Claude Desktop
+### ChatGPT
 
-1. Open the connector settings for this bootcamp and make sure the step-03 URL
-   `https://learn-mcp-step-03.adil-mcp.workers.dev/mcp` is connected (reconnect if needed so
-   the client asks for the resource and prompt lists again).
-2. **Attach a note as a resource.** In the chat, open the connector's resources / attach menu
-   (or type `@` and look for the connector's resources) and attach **Call note for Karachi
-   Foods** (`note://c9566854-…`). If the chat shows the attached resource, that is the
-   resource half of the screenshot.
-3. **Run the prompt.** Open the connector's prompt / slash menu and pick **summarize_notes**
-   (title: *Summarize my notes*). Leave `tag` empty for all notes, or type `pricing` to focus
-   it. Send it with a short instruction and let Claude use the notes tools. That exchange is
-   the prompt half of the screenshot.
-4. If Claude does not show resources or prompts yet, take the screenshot in the MCP Inspector
-   instead and note what Claude showed (tools only, for example).
+1. In the custom MCP connector / developer-mode settings, refresh or add the step-03 URL.
+2. Send “Summarize my notes about Karachi Foods.” or ask it to open the
+   **Call note for Karachi Foods** connector.
+3. Note what it shows for resources and prompts: in this test it showed a note card for the
+   resource and tool-based summaries, but no named prompt picker.
 
-## ChatGPT (custom MCP server)
-
-1. In ChatGPT's connector / developer-mode settings, add or refresh the custom MCP server
-   with the same step-03 URL.
-2. Look for a resources or prompts surface. Note exactly what ChatGPT shows today: some
-   builds surface only tools. The checklist allows `NOTES.md` to record how ChatGPT shows
-   resources and prompts today, so write down what you see.
-3. If ChatGPT does show them, attach a note and run `summarize_notes` there and screenshot it.
-4. If it does not, use the MCP Inspector for the resource-and-prompt screenshot and name it
-   `chatgpt.png` (or `chatgpt-inspector.png` plus a `chatgpt.png` showing the connector/tool use).
-
-## MCP Inspector fallback
-
-In a terminal:
+### MCP Inspector fallback
 
 ```powershell
-npx @modelcontextprotocol/inspector
+npx --yes @modelcontextprotocol/inspector --web --transport http --server-url https://learn-mcp-step-03.adil-mcp.workers.dev/mcp --protocol-era auto
 ```
 
-Open the Inspector URL it prints (usually `http://localhost:6274`), choose **Streamable HTTP**
-as the transport, set the URL to
-`https://learn-mcp-step-03.adil-mcp.workers.dev/mcp`, and connect.
+Open the local Inspector URL it prints:
 
-- **Resources** tab → **List Resources** → select `note://c9566854-…` (Call note for Karachi
-  Foods) → **Read Resource**. The note's text appears as `text/plain` content.
-- **Prompts** tab → **List Prompts** → select `summarize_notes`, optionally enter `pricing`
-  as `tag` → **Get Prompt**. The message tells the model to use the notes tools and
-  `note://<id>` resources.
+- **Resources** tab → select an `Account note` → preview shows the URI and note text
+  (`resources/read`).
+- **Prompts** tab → select **Summarize my notes** → enter `Karachi Foods` in `tag` →
+  **Get Prompt** → messages appear.
 
-Send the screenshot files back and I'll commit them, update `NOTES.md`, finish the audit and
-push the `step-03-done` tag (then you update the form with step 03 and this live URL).
+Screenshots are committed in this folder and listed in `NOTES.md`.

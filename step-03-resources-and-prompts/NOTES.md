@@ -160,26 +160,50 @@ npm run deploy       # publish to Cloudflare
 | `npm run typecheck` | Exit 0, no type errors |
 | `npm test` | **12/12 pass**: the 8 notes-tool tests from step 02 plus resources list/template/read, missing resource error, prompt list/get, and the list-changed notification over `subscriptions/listen` |
 | Live `tools/list` | The same four notes tools with their annotations |
-| Live `resources/list` | Two notes listed as `note://<id>`, e.g. `Call note for Karachi Foods` |
+| Live `resources/list` | All four saved notes listed as `note://<id>`, e.g. `Call note for Karachi Foods` |
 | Live `resources/templates/list` | `note://{id}` returned as `note` |
 | Live `resources/read` | Returned the note's text as `text/plain` content |
 | Live `resources/read` for a missing id | JSON-RPC error `-32602` with a message to call `list_notes` |
 | Live `prompts/list` / `prompts/get` | `summarize_notes` with optional `tag`; message mentions `list_notes`, `get_note`, `note://` and `resources/read`; `tag: "pricing"` focused the message on pricing |
 | Live list-changed notification | `subscriptions/listen` stream acknowledged `resourcesListChanged: true`, then printed `notifications/resources/list_changed` when a note was created |
 | Opening `/mcp` in a browser | HTTP 200 status page for `learn-mcp-step-03`; `/mcp/` still redirects 308 |
-| Claude and ChatGPT client tests | Pending — to be recorded with the screenshots |
+| Claude client test | Attached the note as `@Call note for Karachi Foods`; a second chat used `List account notes` (Company: Karachi Foods) and summarised the notes (`claude.png`, `claude-2.png`) |
+| ChatGPT client test | Opened the call note card (`Call note opened successfully`) and summarised the four Karachi Foods notes via its connector (`chatgpt.png`, `chatgpt-2.png`, `chatgpt-3.png`) |
+| Prompt run in MCP Inspector | `summarize_notes` selected with `tag: "Karachi Foods"`; returned user message shown in `inspector-prompt.png` and `inspector-prompt-result.png` |
 
-Two live notes from the checks remain in `learn-mcp-step-03-notes`:
-`c9566854-4317-4e69-b072-e8952b6f2c6f` (call note, 07:45:14Z) and
-`7ee04bb6-6f8b-485b-b60f-0a61c6725f11` (email note, 07:45:30Z), both about Ali at Karachi
-Foods. They are useful seed notes for attaching as resources in the client tests.
+Four notes remain in `learn-mcp-step-03-notes`:
+
+- `c9566854-4317-4e69-b072-e8952b6f2c6f` - call note from verification, created 07:45:14Z
+- `7ee04bb6-6f8b-485b-b60f-0a61c6725f11` - email note from verification, created 07:45:30Z
+- `28028898-fc99-4e84-8461-2033dc4551eb` - call note saved during the client tests, created 08:03:21Z
+- `08e370b3-8d20-499c-9941-acbf7959c006` - call note saved during the client tests, created 08:34:27Z
+
+All four are about Ali at Karachi Foods and are useful as attachment samples.
+
+## How the clients showed resources and prompts today
+
+- **Claude** showed the note as an `@Call note for Karachi Foods` mention in the message
+  (`claude.png`), and the notes summary came from the `List account notes` tool
+  (`claude-2.png`). The captured Claude flow did not show the named `summarize_notes` prompt
+  being picked, so the MCP Inspector screenshots below provide the prompt proof.
+- **ChatGPT** showed the resource access as `Retrieving Karachi Foods Call Note`, a green
+  `Call note opened successfully` confirmation and a call-note card with the note text
+  (`chatgpt.png`). It listed the notes with `Listed Karachi Foods account notes`
+  (`chatgpt-2.png`, `chatgpt-3.png`). In these captures ChatGPT did not show a named-prompt
+  menu or a `summarize_notes` prompt control, so the prompt proof comes from the MCP Inspector.
 
 ## Screenshots
 
-Pending: `claude.png` and `chatgpt.png` to be committed in this folder showing a note attached
-as a resource and `summarize_notes` being run in Claude and ChatGPT (or the MCP Inspector where
-a client does not show resources or prompts yet). Extra views will be named `claude-2.png` /
-`chatgpt-2.png`.
+| File | What it shows |
+|---|---|
+| `claude.png` | Claude: note attached as a resource (`@Call note for Karachi Foods`) and connector used |
+| `claude-2.png` | Claude: “Summarize my notes about Karachi Foods.” → `List account notes` with Company = Karachi Foods and the notes summary |
+| `chatgpt.png` | ChatGPT: “open the connector ‘Call note for Karachi Foods’” → `Retrieving Karachi Foods Call Note`, `Call note opened successfully`, note card |
+| `chatgpt-2.png` | ChatGPT: “Summarize my notes about Karachi Foods.” → `Listed Karachi Foods account notes`, 4 notes found and summary |
+| `chatgpt-3.png` | ChatGPT: longer follow-up summary with key requirements and recommended next action |
+| `inspector-resource.png` | MCP Inspector, Resources tab: URIs (4), Templates (1), and `resources/read` preview of `note://08e370b3-...` with its `text/plain` note text |
+| `inspector-prompt.png` | MCP Inspector, Prompts tab: `summarize_notes` selected, `tag` = `Karachi Foods` |
+| `inspector-prompt-result.png` | MCP Inspector: messages returned by `prompts/get` for `summarize_notes`, telling the model to use `list_notes`, `get_note` and `note://<id>` with `resources/read` |
 
 ## Secrets
 

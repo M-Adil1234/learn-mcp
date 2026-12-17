@@ -81,12 +81,26 @@ real user and never naming a tool:
 | Live `delete_note` | Deleted it |
 | Live `get_note` after delete | `isError: true` with “call `list_notes`” guidance |
 | Opening `/mcp` in a browser | HTTP 200 status page; `/mcp/` redirects with 308 |
+| Claude client test | Prompt 1 shown calling **Save an account note** (`create_note`); KV holds note `0ae52212-a565-4eaa-85a1-4921e2bce216` with the same text, contact, company and kind |
+| ChatGPT client test | Prompt 1 saved note `5553afb8-0233-4631-b6f6-fe08cf461b36` in KV; prompt 2 (“What notes do I have for Karachi Foods?”) returned the saved note |
 
 ## Screenshots
 
-To add after testing in the clients, as `claude.png` and `chatgpt.png`, each showing the
-model **choosing the right notes tool** (saving, listing or reading), not just the connector
-list.
+Committed in this folder as `claude.png` and `chatgpt.png` (plus two more views); all four
+are the unedited screenshots from the client tests.
+
+| File | Size · dimensions | What it shows |
+|---|---|---|
+| `claude.png` | 151,558 bytes · 1907 × 935 | Claude: tool search, then **Save an account note** (`create_note`) with Text, Company “Karachi Foods”, Contact “Ali”, Kind “call”; response `Saved. Note 0ae52212-…` and the finished reply |
+| `claude-2.png` | 145,219 bytes · 1900 × 929 | Claude: the same call and response, with the reply still finishing |
+| `chatgpt.png` | 110,123 bytes · 1907 × 978 | ChatGPT: the save prompt → green “Note saved” status and note details, then the next prompt “What notes do I have for Karachi Foods?” |
+| `chatgpt-2.png` | 111,932 bytes · 1910 × 907 | ChatGPT: the saved Karachi Foods note returned for that follow-up question |
+
+Both clients wrote a real note to KV on 17 December 2026:
+`0ae52212-a565-4eaa-85a1-4921e2bce216` from Claude (06:42:53Z) and
+`5553afb8-0233-4631-b6f6-fe08cf461b36` from ChatGPT (06:36:59Z). ChatGPT's UI shows the save
+as a green “Note saved” status pill rather than an expanded tool-call panel; the matching KV
+key confirms `create_note` ran with the prompt's text, contact, company and kind.
 
 ## Secrets
 

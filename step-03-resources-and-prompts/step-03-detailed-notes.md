@@ -163,12 +163,16 @@ project stays on Wrangler, consistent with steps 01 and 02.
 | 19 | Ran `work-checker stepcheck ... --run` | Expected tooling flags only: no `cloudflare.config.ts`, Wrangler still present, Windows `npm` invocation fails under checker; see section 11 |
 | 20 | Committed and pushed initial step-03 code/docs | `d80e0a4`, pushed to `origin/main` |
 | 21 | Learner tested the live connector in Claude and ChatGPT | Claude attached `@Call note for Karachi Foods` and summarised via `List account notes`; ChatGPT opened the call-note card and summarised 4 notes; two new call notes appeared in KV |
-| 22 | Copied learner screenshots into step folder | `claude.png` ← `claude2.PNG`, `claude-2.png` ← `claude1.PNG`, `chatgpt.png` ← `chatgpt3.PNG`, `chatgpt-2.png` ← `chatgpt2.PNG`, `chatgpt-3.png` ← `chatgpt1.PNG` (all byte-identical) |
+| 22 | Copied learner screenshots into step folder | First copy had the main Claude/ChatGPT names swapped (see row 29); corrected so `claude.png` ← Desktop `claude1.PNG`, `claude-2.png` ← `claude2.PNG`, `chatgpt.png` ← `chatgpt1.PNG` (toolbar cropped), `chatgpt-2.png` ← `chatgpt2.PNG`, `chatgpt-3.png` ← `chatgpt3.PNG` |
 | 23 | Captured the MCP Inspector fallback proof against the live URL | `inspector-resource.png`, `inspector-prompt.png`, `inspector-prompt-result.png` (connected over modern protocol 2026-07-28) |
 | 24 | Committed the screenshots | `c0043e5` |
-| 25 | Updated `NOTES.md`, `client-test-guide.md`, detailed notes and the final audit | This final audit commit; checklist now complete except form |
-| 26 | Tagged `step-03-done` and pushed branch + tag | Tag on the final audit commit |
-| 27 | Update Google form with step 03 and live URL | **Pending learner action** |
+| 25 | Updated `NOTES.md`, `client-test-guide.md`, detailed notes and the final audit | Committed as `ea35fba`; form submission confirmed by learner (row 27) |
+| 26 | Tagged `step-03-done` and pushed branch + tag | Tag on `ea35fba`; moved to the final verification commit in row 32 |
+| 27 | Updated Google form with step 03 and live URL | Done — learner confirmed submitting the form update on 17 December 2026 (account-level action; not machine-verifiable) |
+| 28 | Final comparison against the step's `README.md` (17 Dec 2026) | Found screenshot filenames/content mismatched; README unchanged (byte-identical to upstream `5e3688b`); re-ran tests, typecheck and live checks |
+| 29 | Fixed screenshot files | `claude.png` now the `@Call note for Karachi Foods` view; `claude-2.png` the summarise view; `chatgpt.png` the retrieved note card with the browser toolbar/chat URL cropped off; `chatgpt-2.png` the 4-note summary; `chatgpt-3.png` the longer follow-up summary |
+| 30 | Updated screenshot descriptions in detailed notes and audit | Tables now match the actual files, sizes and dimensions (NOTES.md and client-test-guide.md already matched the corrected names) |
+| 31 | Amended the audit commit, moved `step-03-done`, force-pushed branch and tag | Branch and tag at the final verification commit; working tree clean |
 
 ---
 
@@ -212,6 +216,7 @@ Four notes are left in `learn-mcp-step-03-notes` as evidence and attachment samp
 | Work-checker reports missing `cloudflare.config.ts`, Wrangler dependency/config and failing `npm` invocation | Checker expects `cf` layout and builds commands in a way that fails on this Windows/PowerShell setup | Documented known tooling flags; manually ran `npm run typecheck` (exit 0) and `npm test` (12/12) and deployed successfully |
 | Client screenshots did not show the named `summarize_notes` prompt being picked | Claude's capture showed the resource mention and notes tool; ChatGPT's capture showed the note card and notes summaries, with no named-prompt control visible | Used the step's allowed MCP Inspector fallback: connected to the live URL and captured the prompt form (`tag = Karachi Foods`) and returned messages |
 | Inspector's first resource preview clipped the URI on the right at default zoom | Inspector's desktop layout is wider than the session browser viewport | Closed the monitoring sidebar and set page zoom to 70% for the screenshot, so the full `note://...` URI, note text and templates are visible; no server interaction changed |
+| Final README comparison showed `claude.png`/`claude-2.png` and `chatgpt.png`/`chatgpt-3.png` swapped relative to the docs, so the main files showed summaries instead of the resource views | The first copy mapped Desktop files by upload order instead of by content | Swapped the files so `claude.png` = `@Call note for Karachi Foods`, `claude-2.png` = notes summary; `chatgpt.png` = retrieved call-note card, `chatgpt-3.png` = longer summary; cropped the browser toolbar/address bar (chat URL) off `chatgpt.png`; updated every screenshot table to the actual files |
 
 No code defect remains in the server or tests.
 
@@ -232,8 +237,9 @@ No code defect remains in the server or tests.
   tells the model to summarise it and not invent notes, but note content itself could contain
   text addressed to the model.
 - The status page exposes no secrets. Client screenshots were reviewed: they show the account
-  display name and chat titles but no email, tokens or keys; the Inspector screenshots show
-  only the live endpoint content. No real customer data is present.
+  display name and chat titles but no email, tokens or keys. The browser toolbar and address
+  bar (chat URL) were cropped off `chatgpt.png`; the Inspector screenshots show only the live
+  endpoint content. No real customer data is present.
 
 ---
 
@@ -268,12 +274,13 @@ with `MCP-Protocol-Version: 2026-07-28` and `Mcp-Method` (and `Mcp-Name` for `to
 |---|---|
 | `d80e0a4` | `step-03: notes resources, summarize_notes prompt, and list-changed notifications` |
 | `c0043e5` | `step-03: add Claude, ChatGPT, and MCP Inspector screenshots` |
-| this final audit commit | `step-03: add final completion audit` |
+| `ea35fba` | `step-03: add final completion audit` |
+| this final verification commit | `step-03: fix main screenshot names and record final verification` |
 
 Sync state at start of this step: `main` was 0 commits behind `panaversity/learn-mcp` (upstream
-tip `5e3688b`). At the end of this step it is still 0 behind and 17 ahead of upstream (3 commits
-ahead of `step-02-done`). Tag `step-03-done` points at the final audit commit and is pushed to
-`origin`.
+tip `5e3688b`). At the end of this step it is still 0 behind and 18 ahead of upstream (4 commits
+ahead of `step-02-done`). Tag `step-03-done` points at the final verification commit (moved from
+`ea35fba`) and is pushed to `origin`.
 
 ---
 
@@ -282,16 +289,16 @@ ahead of `step-02-done`). Tag `step-03-done` points at the final audit commit an
 | Item | Status |
 |---|---|
 | Fork synced with the bootcamp repo | Done - 0 behind upstream `5e3688b` |
-| All code for this step is in `step-03-resources-and-prompts/` and pushed | Done - `d80e0a4`, `c0043e5` and final audit commit on `origin/main` |
+| All code for this step is in `step-03-resources-and-prompts/` and pushed | Done - `d80e0a4`, `c0043e5`, `ea35fba` and the final verification commit on `origin/main` |
 | No secrets committed (`.dev.vars.example` only) | Done - none present |
 | Server deployed and `/mcp` URL works | Done - `learn-mcp-step-03`, version `1882908a-...` |
 | Works in Claude / Claude Desktop | Done - `claude.png` (note attached), `claude-2.png` (notes tool and summary) |
 | Works in ChatGPT, or NOTES records how ChatGPT shows resources/prompts today | Done - `chatgpt.png` note card, `chatgpt-2.png` / `chatgpt-3.png` notes summaries; `NOTES.md` records that no named-prompt menu appeared and Inspector covered the prompt |
-| Screenshots `claude.png` / `chatgpt.png` in folder | Done - five client screenshots plus three Inspector screenshots |
+| Screenshots `claude.png` / `chatgpt.png` in folder | Done - `claude.png` shows the attached note, `chatgpt.png` the retrieved note card (toolbar cropped), plus `claude-2.png`, `chatgpt-2.png`, `chatgpt-3.png` and three Inspector screenshots |
 | `NOTES.md` starts with live `/mcp` URL | Done |
 | Reflection three lines at end of `NOTES.md` | Done |
-| Tag `step-03-done` and push | Done - tag points at final audit commit, pushed to `origin` |
-| Form submitted/updated with step 03 | **Pending learner** |
+| Tag `step-03-done` and push | Done - tag points at the final verification commit, pushed to `origin` |
+| Form submitted/updated with step 03 | Done - learner confirmed submitting the form update on 17 December 2026 (account-level action; not machine-verifiable) |
 
 Known work-checker flags: the checker expects the bootcamp's newer `cf` 1.0 layout
 (`cloudflare.config.ts`, no `wrangler.jsonc`, deploy via `cf`); this project deliberately stays
@@ -300,10 +307,10 @@ from the notes template; those were not supplied by the learner and must not be 
 
 ---
 
-## 12. What is deliberately not done yet
+## 12. Not part of this step's checklist
 
-- **Google form update.** The learner must update the existing form response (last step `03`
-  and the step-03 live URL) after the tag is pushed.
+- **Optional practice questions.** The fifteen practice questions in `README.md` add nothing to
+  the submission checklist; the learner has not answered them, so no `Practice:` line was added.
 - **`cf` 1.0 migration.** Separate task requiring explicit approval; Wrangler deployment works
   and is what the step 03 server is built on.
 

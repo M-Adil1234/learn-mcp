@@ -11,22 +11,23 @@
 
 ## 1. Verdict
 
-Step 03 is **complete** on every item that can be checked from this machine. The only item
-that cannot be verified here is the Google-form update, because it happens in the learner's own
-account. Once that is submitted/updated, the step is 100% complete.
+Step 03 is **complete**: all 11 submission-checklist items are done. Ten are verified directly
+from this repository, the live deployment and the committed screenshots; the Google-form
+update is an account-level action the learner confirmed submitting on 17 December 2026, so it
+cannot be checked from this machine.
 
 | Measure | Result |
 |---|---|
-| Checklist items passing | 10 of 10 verifiable |
-| Automated tests | 12 / 12 pass |
-| Type check | clean (exit 0) |
-| Live endpoint | HTTP 200; tools, resources, template, prompt and list-changed notification verified |
+| Checklist items complete | 11 of 11 (form update confirmed by learner; rest machine-verified) |
+| Automated tests | 12 / 12 pass (re-run at final verification) |
+| Type check | clean (exit 0, re-run at final verification) |
+| Live endpoint | HTTP 200; tools, resources, template, prompt and list-changed notification re-verified |
 | Client tests | Claude and ChatGPT, plus MCP Inspector for the named prompt |
 | Screenshots committed | 5 client + 3 MCP Inspector files in this folder |
-| Fork vs `panaversity/learn-mcp` | 0 commits behind, 17 ahead |
+| Fork vs `panaversity/learn-mcp` | 0 commits behind, 18 ahead |
 | Working tree | clean |
-| Tag `step-03-done` | local and remote both on the final audit commit |
-| Google form | **Pending learner** |
+| Tag `step-03-done` | local and remote both on the final verification commit |
+| Google form | Submitted/updated — learner confirmed 17 December 2026 |
 
 ---
 
@@ -38,18 +39,18 @@ the repo, the live deployment, the committed screenshots and the remote KV names
 | # | Item | Status | Evidence |
 |---|---|---|---|
 | 1 | Your fork is synced with the bootcamp repo | Done | upstream tip `5e3688b`; 0 commits behind `panaversity/learn-mcp` |
-| 2 | All code for this step is in `step-03-resources-and-prompts/` and pushed to your fork | Done | `d80e0a4`, `c0043e5` and the final audit commit pushed to `origin/main`; tree clean |
+| 2 | All code for this step is in `step-03-resources-and-prompts/` and pushed to your fork | Done | `d80e0a4`, `c0043e5`, `ea35fba` and the final verification commit pushed to `origin/main`; tree clean |
 | 3 | No secrets are committed (`.dev.vars.example` only) | Done | no `.dev.vars`, keys, tokens or credentials; only the `NOTES` KV binding |
 | 4 | The server is deployed to your own Cloudflare account and the `/mcp` URL works | Done | Worker `learn-mcp-step-03`, version `1882908a-915d-43ca-8127-fb345bfe6ce4`; live checks in §3 |
 | 5 | It works in claude.ai or Claude Desktop | Done | `claude.png`: note attached as `@Call note for Karachi Foods`; `claude-2.png`: `List account notes` tool call + summary of 4 Karachi Foods notes |
 | 6 | It works in ChatGPT (custom MCP server), or NOTES.md records how ChatGPT shows resources and prompts today | Done | `chatgpt.png`: `Call note opened successfully` card; `chatgpt-2.png`: `Listed Karachi Foods account notes` (4 notes); `NOTES.md` records that ChatGPT showed no named-prompt menu and the Inspector covered the prompt |
-| 7 | Screenshots committed in this step's folder as `claude.png` and `chatgpt.png`, showing a note attached as a resource and a prompt being run in Claude and ChatGPT (or the MCP Inspector) | Done | `claude.png`, `claude-2.png`, `chatgpt.png`, `chatgpt-2.png`, `chatgpt-3.png`, plus Inspector fallback `inspector-resource.png`, `inspector-prompt.png`, `inspector-prompt-result.png`; see §4 |
+| 7 | Screenshots committed in this step's folder as `claude.png` and `chatgpt.png`, showing a note attached as a resource and a prompt being run in Claude and ChatGPT (or the MCP Inspector) | Done | `claude.png` (note attached), `chatgpt.png` (note retrieved as a card), `claude-2.png`, `chatgpt-2.png`, `chatgpt-3.png`, plus Inspector fallback `inspector-resource.png`, `inspector-prompt.png`, `inspector-prompt-result.png`; see §4 |
 | 8 | `NOTES.md` starts with this step's live `/mcp` URL | Done | line 1 is `https://learn-mcp-step-03.adil-mcp.workers.dev/mcp` |
 | 9 | `NOTES.md` ends with three reflection lines (learned / hard-and-how / next) | Done | three reflection bullets at the end |
-| 10 | Tagged `step-03-done` and pushed | Done | local tag = remote tag = final audit commit |
-| 11 | Submitted once through the form (or earlier response updated) | **Learner submits** | https://forms.gle/u1m8F7UjDJxk3J9M6 |
+| 10 | Tagged `step-03-done` and pushed | Done | local tag = remote tag = final verification commit |
+| 11 | Submitted once through the form (or earlier response updated) | Done — learner confirmed | The learner reported submitting the form update on 17 December 2026 with the values below (account-level action; not machine-verifiable) |
 
-### Form values (copy exactly)
+### Form values submitted
 
 | Field | Value |
 |---|---|
@@ -57,7 +58,10 @@ the repo, the live deployment, the committed screenshots and the remote KV names
 | Last step completed | `03` |
 | Live MCP server URL | `https://learn-mcp-step-03.adil-mcp.workers.dev/mcp` |
 
-Update the existing response once — do not submit duplicate entries.
+The existing response was updated once; no duplicate entry is needed.
+
+The fifteen practice questions are optional and add nothing to the submission checklist; they
+were not answered here, so no `Practice:` line was added to `NOTES.md`.
 
 ---
 
@@ -77,9 +81,11 @@ Update the existing response once — do not submit duplicate entries.
 | `prompts/get` with `tag: "pricing"` | HTTP 200 · message contains "pricing" and instructions to use `list_notes`, `get_note`, `note://<id>` and `resources/read` |
 | `prompts/get` without tag | HTTP 200 · message says "Cover all the account notes, newest first." |
 | Live `subscriptions/listen` + create | HTTP 200 SSE stream acknowledged `resourcesListChanged: true`, then emitted `notifications/resources/list_changed` after a live `create_note` |
+| Final live audit probe | Re-ran `subscriptions/listen` against the live URL: HTTP 200 `text/event-stream`, acknowledged `resourcesListChanged: true`, received `notifications/resources/list_changed` after a test `create_note`, then deleted the test note (`a4a79471-8d9f-4e02-8995-4d0d0bef7083`); the four notes below remain |
 
 Headers used: `MCP-Protocol-Version: 2026-07-28`, `Mcp-Method`, `Mcp-Name` for named calls,
-and JSON-RPC `params._meta` with protocol version and client capabilities.
+and JSON-RPC `params._meta` with protocol version and client capabilities. (`resources/read`
+uses the URI as `Mcp-Name`; omitting it or sending a different value returns HTTP 400.)
 
 ### Browser requests and remote KV
 
@@ -135,6 +141,9 @@ after a `create_note` call from another request.
 | `npm test` | Test Files 1 passed · **Tests 12 passed (12)** |
 | `npm run typecheck` | exit 0, no type errors (Wrangler types + `tsc`) |
 
+Both commands were re-run on 17 December 2026 during the final README-comparison pass; the
+source was unchanged and the results were identical (12/12 pass, typecheck exit 0).
+
 Twelve tests: the eight step-02 tool tests (`tools/list` and annotations; `create_note`;
 `list_notes`; `get_note`; `delete_note` then missing; recoverable unknown-id error; empty text
 rejected; browser status page + trailing-slash redirect) plus:
@@ -151,18 +160,27 @@ rejected; browser status page + trailing-slash redirect) plus:
 
 | File | Source | Size | Dimensions | What it shows |
 |---|---|---|---|---|
-| `claude.png` | Desktop `claude2.PNG` (byte-identical) | 193,129 bytes | 1910 × 916 | Claude: user message `@Call note for Karachi Foods`, "Loaded tools, used Adil-mcp MCPStep3 integration", and the note-aware reply |
-| `claude-2.png` | Desktop `claude1.PNG` (byte-identical) | 132,162 bytes | 1898 × 920 | Claude: "Summarize my notes about Karachi Foods." → `List account notes` with Company = Karachi Foods, response listing 4 notes, and summary |
-| `chatgpt.png` | Desktop `chatgpt3.PNG` (byte-identical) | 116,260 bytes | 1898 × 926 | ChatGPT: "open the connector 'Call note for Karachi Foods'" → `Retrieving Karachi Foods Call Note`, green `Call note opened successfully`, note card with Ali / Karachi Foods / price list / Friday |
+| `claude.png` | Desktop `claude1.PNG` (byte-identical) | 132,162 bytes | 1898 × 920 | Claude: `@Call note for Karachi Foods` attached, "Loaded tools, used Adil-mcp MCPStep3 integration", and the note-aware reply listing 3 saved call notes |
+| `claude-2.png` | Desktop `claude2.PNG` (byte-identical) | 193,129 bytes | 1910 × 916 | Claude: "Summarize my notes about Karachi Foods." → `List account notes` with Company = Karachi Foods, response listing 4 notes, and summary |
+| `chatgpt.png` | Desktop `chatgpt1.PNG` (browser toolbar plus top 52 px cropped) | 117,410 bytes | 1911 × 921 | ChatGPT: "open the connector 'Call note for Karachi Foods'" → `Retrieving Karachi Foods Call Note`, green `Call note opened successfully`, note card with Ali / Karachi Foods / price list / Friday |
 | `chatgpt-2.png` | Desktop `chatgpt2.PNG` (byte-identical) | 97,212 bytes | 1860 × 916 | ChatGPT: "Summarize my notes about Karachi Foods." → `Listed Karachi Foods account notes`, `4 notes found`, customer contact and interaction history |
-| `chatgpt-3.png` | Desktop `chatgpt1.PNG` (byte-identical) | 116,680 bytes | 1911 × 973 | ChatGPT: longer summary with key requirements and recommended next action |
+| `chatgpt-3.png` | Desktop `chatgpt3.PNG` (byte-identical) | 116,260 bytes | 1898 × 926 | ChatGPT: "Open Karachi Foods Connector" → longer summary with key requirements and recommended next action |
 | `inspector-resource.png` | MCP Inspector 2.19.0 capture | 295,001 bytes | 1710 × 915 | Inspector Resources tab: `URIs (4)`, `Templates (1)`, and `resources/read` preview of `note://08e370b3-...` with its `text/plain` text |
 | `inspector-prompt.png` | MCP Inspector 2.19.0 capture | 313,180 bytes | 1710 × 915 | Inspector Prompts tab: `summarize_notes` selected, description, `tag` = `Karachi Foods`, `Get Prompt` |
 | `inspector-prompt-result.png` | MCP Inspector 2.19.0 capture | 521,968 bytes | 1710 × 915 | Inspector: `prompts/get` messages for `summarize_notes`, focused on `"Karachi Foods"`, telling the model to use `list_notes`, `get_note` and `note://<id>` via `resources/read` |
 
-The five client captures are byte-identical copies of the screenshots the learner supplied.
+Four client captures are byte-identical copies of the learner's Desktop originals. `chatgpt.png`
+is the same capture as Desktop `chatgpt1.PNG` with the top 52 px (browser toolbar and address
+bar showing the chat URL) cropped off, leaving all page content and the note card visible.
 The three Inspector captures were taken against the live URL with Streamable HTTP on protocol
 2026-07-28, cropped to content and scaled 1.5× for readability.
+
+**Correction made during the final README comparison.** The first screenshot commit had the
+two Claude and the ChatGPT summary filenames swapped relative to the documentation: the main
+`claude.png` and `chatgpt.png` showed summaries instead of the note-attached/retrieved views.
+The files were swapped so `claude.png` and `chatgpt.png` show the resource evidence, the
+browser bar was cropped from `chatgpt.png`, and every screenshot table in this folder was
+updated to match the actual files.
 
 ### How Claude and ChatGPT showed resources and prompts today
 
@@ -189,11 +207,13 @@ Foods).
 |---|---|
 | `d80e0a4` | `step-03: notes resources, summarize_notes prompt, and list-changed notifications` |
 | `c0043e5` | `step-03: add Claude, ChatGPT, and MCP Inspector screenshots` |
-| this audit commit | `step-03: add final completion audit` |
+| `ea35fba` | `step-03: add final completion audit` |
+| this final verification commit | `step-03: fix main screenshot names and record final verification` |
 
 Tags: `step-00-done` → `5b9ba32`, `step-01-done` → `e3a2a76`, `step-02-done` → `eff61c9`,
-`step-03-done` → this final audit commit (pushed to `origin`). Fork sync at audit time:
-0 commits behind `panaversity/learn-mcp` (tip `5e3688b`), 17 commits ahead.
+`step-03-done` → this final verification commit (moved from `ea35fba` and force-pushed to
+`origin`). Fork sync at audit time: 0 commits behind `panaversity/learn-mcp` (tip `5e3688b`),
+18 commits ahead.
 
 ---
 
@@ -210,8 +230,8 @@ Tags: `step-00-done` → `5b9ba32`, `step-01-done` → `e3a2a76`, `step-02-done`
 | `client-test-guide.md` | Client test record and repeat instructions |
 | `step-03-detailed-notes.md` | Full work record: decisions, commands, problems, fixes |
 | `step-03-completion-audit.md` | This file: final checklist audit and live evidence |
-| `claude.png`, `claude-2.png` | Claude: attached note and notes-tool summary |
-| `chatgpt.png`, `chatgpt-2.png`, `chatgpt-3.png` | ChatGPT: call-note card and summaries |
+| `claude.png`, `claude-2.png` | Claude: note attached as `@Call note for Karachi Foods` (`claude.png`) and notes-tool summary (`claude-2.png`) |
+| `chatgpt.png`, `chatgpt-2.png`, `chatgpt-3.png` | ChatGPT: retrieved call-note card (`chatgpt.png`, browser toolbar cropped), 4-note summary (`chatgpt-2.png`), longer follow-up summary (`chatgpt-3.png`) |
 | `inspector-resource.png`, `inspector-prompt.png`, `inspector-prompt-result.png` | MCP Inspector fallback proof for resource read and `summarize_notes` prompt |
 | `README.md` | The bootcamp's file — unchanged from upstream `main` |
 
@@ -260,7 +280,8 @@ run. Flagged items and why they are expected/not failures for this build:
 
 ## 9. After this step
 
-1. **Learner:** update the existing Google form response with the three values in §2.
+1. **Google form:** done — the learner confirmed submitting the update with the three values
+   in §2 on 17 December 2026.
 2. Next step: `step-04-auth` (Better Auth + D1), with ownership checks on tools and
    `resources/read`, its own Worker and its own storage.
 3. Keep the habit: no secrets in git, follow the live URL first in `NOTES.md`, tag each

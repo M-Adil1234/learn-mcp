@@ -115,20 +115,20 @@ Optional instruction 9 was not enabled. `@better-auth/sso@1.7.30` is available, 
 - **Enterprise-Managed Authorization (EMA)** is an MCP extension for agent access without a fresh consent click for every app. The company's identity provider issues an ID-JAG (Identity Assertion JWT Authorization Grant) to the AI app; our auth server would validate the ID-JAG against the identity provider's published keys, issuer, audience/resource and expiry, map its subject (and email for existing accounts) to a user and company, then issue our own access token. Our authorization rules still apply.
 - **ID-JAG support status:** installed Better Auth 1.7.30 has no built-in ID-JAG grant or plugin. There is an upstream feature request (better-auth/better-auth issue 10338) and a separate third-party package, but per the step instruction ID-JAG was not built because Better Auth itself does not support it yet.
 
-## Learner tasks still needed before submission
+## Submission tasks completed
 
-- Connect `https://learn-mcp-step-04.adil-mcp.workers.dev/mcp` in Claude and ChatGPT, sign up/sign in, allow consent, create and use your own notes. Save screenshots in this folder as `claude.png` and `chatgpt.png` (extra screenshots allowed; crop personal data). See `client-test-guide.md`.
-- Record the milestone project defence video (up to 5 minutes, your voice) covering: it works, one tool end to end, one tenant-isolation decision, and one change you made. Put the public link in the "Project defence" section below.
-- Update the bootcamp Google Form with fork URL `https://github.com/M-Adil1234/learn-mcp`, last step `04`, live URL `https://learn-mcp-step-04.adil-mcp.workers.dev/mcp`, and the defence link.
-- After all checklist items are complete, tag `step-04-done` and push. Until then the checklist is not complete.
+- Connected `https://learn-mcp-step-04.adil-mcp.workers.dev/mcp` in Claude and ChatGPT, signed in, allowed consent, and created and listed my own notes. Screenshots are in this folder (see "Screenshots" below).
+- Recorded the milestone project defence video (3 min 31 s, my voice) and linked it in the "Project defence" section below.
+- Updated the bootcamp Google Form response on 18 December 2026 with fork URL `https://github.com/M-Adil1234/learn-mcp`, last step `04`, live URL `https://learn-mcp-step-04.adil-mcp.workers.dev/mcp`, and the defence link (learner confirmed).
+- Committed and pushed the screenshots and this notes update, then tagged `step-04-done` and pushed the tag.
 
 ## Project defence (milestone 1)
 
-Defence video: TODO - add the public link here (up to 5 minutes, your voice).
+Defence video: https://www.youtube.com/watch?v=PnbN3ZUu4vs (3 min 31 s, my voice, opens without signing in).
 
 ## Screenshots
 
-Pending learner captures: `claude.png` and `chatgpt.png` showing sign-in and using your own notes.
+Screenshots captured from the deployed server: `claude.png` (Claude listing and reading my Karachi Foods note), `claude-sign-in.png` (Claude consent page), `claude-create-note.png` (Claude creating the note), `chatgpt.png` (ChatGPT listing my saved notes), `chatgpt-sign-in.png` (ChatGPT consent page), `chatgpt-create-note.png` (ChatGPT confirming the note was saved), and `chatgpt-notes-total.png` (ChatGPT showing both notes and the Adil MCP connector).
 
 ## Secrets
 

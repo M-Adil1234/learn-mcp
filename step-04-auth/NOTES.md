@@ -25,7 +25,7 @@ Notes stay in Workers KV. D1 holds authentication data only: users, sessions, ac
 6. Every request to `/mcp` verifies the token signature (Better Auth JWKS), issuer, audience, expiry and `azp`. For a valid token, the Worker reads the current `role` from the `member` table in D1 on every request. A token with no company, or one whose membership row was removed, gets a clear `403` JSON-RPC error.
 7. `/sign-in` and `/consent` are guarded custom pages. The signed OAuth query is verified before rendering or resuming; tampered or unsigned requests return `400`. The pages escape untrusted client fields and send a strict CSP, `X-Frame-Options: DENY`, `nosniff`, `no-referrer` and `no-store`.
 
-Client registration in this deployment: `client_id_metadata_document_supported: true` and `registration_endpoint` are both advertised. Claude and ChatGPT are expected to use CIMD; the actual method each one uses must be confirmed in the learner's client sign-in test and recorded here.
+Client registration in this deployment: `client_id_metadata_document_supported: true` and `registration_endpoint` are both advertised. In my live sign-in tests on 18 December 2026, both Claude and ChatGPT registered with Client ID Metadata Documents, not Dynamic Client Registration: D1 `oauthClient` shows Claude at `https://claude.ai/oauth/mcp-oauth-client-metadata` and ChatGPT at `https://chatgpt.com/oauth/client.json`, both with `clientDiscoveryId = cimd`. Dynamic Client Registration stays enabled only as the allowed fallback for older clients.
 
 ## Better Auth and D1 configuration
 

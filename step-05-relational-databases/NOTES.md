@@ -15,6 +15,8 @@ Stockroom's customers want to ask business questions about their sales ("who bou
 
 The server connects with a short-lived `pg` Client per tool call. Every Client gets an `error` listener before `connect()`, so a dropped connection is logged instead of crashing the request as an unhandled error (`src/db.ts`).
 
+**Neon setup:** project `learn-mcp-step-05` (`little-tree-81113553`) in `aws-ap-southeast-1`, with branch `step-05` used by the deployed Worker and a `dev` branch created from it for experiments. The Worker and local `.dev.vars` use the unpooled `step-05` connection string, stored as the `NEON_DATABASE_URL` secret, never in git.
+
 ## The flat spreadsheet: `staging.flat_sales`
 
 Migration `001_staging_flat_sales.sql` creates `staging.flat_sales`: 31 rows for the demo company (`demo-company`), one row per order line for a year of sales. Each row repeats the customer's name, email and city, and the product's name, category and price. Three rows (`ORD-1020`, `ORD-1021`, `ORD-1026`) put several products and categories in one cell.
@@ -142,7 +144,7 @@ Every query is parameterized with `org_id = $1`, so another company's rows never
 
 - `npm test`: **39 tests pass** — 27 Worker/MCP tests (3 files: OAuth/auth, OAuth network, sales tools) and 12 database tests, all against a real throwaway Neon Postgres database created and dropped by the run.
 - `npm run typecheck`: passes.
-- Fresh database: migrations apply `001`–`005` cleanly; running `npm run migrate` again reports `0 applied, 5 already applied`.
+- Fresh branch: migrations `001`–`005` apply cleanly to the fresh Neon `step-05` branch; running `npm run migrate` again reports `0 applied, 5 already applied`.
 - Live Worker probe: `POST /mcp` without a token → `401` with `WWW-Authenticate`; protected-resource metadata returns this server's `/mcp` URL; `/sign-in` → `200`; trailing `/mcp/` → `308` to `/mcp`; status page lists the three sales tools.
 - Live end-to-end smoke test (temporary account, then deleted): signed up, completed OAuth with PKCE and consent, seeded the account's company, and called `describe_schema` (5 tables), `answer_business_question monthly_revenue` (12 rows), `top_products` (`Enterprise Plan`, `1996.00`) and `compare_designs` (3 differences, 3 multi-value cells) through the deployed Worker against Neon.
 
@@ -184,6 +186,7 @@ Before taking screenshots, sign in with the same account you use for the other s
 ## Submission tasks
 
 - [x] Step 04 code copied into `step-05-relational-databases/` and renamed `learn-mcp-step-05`, with its own D1 database (`learn-mcp-step-05-auth`) and no KV binding.
+- [x] Neon project `learn-mcp-step-05` with branch `step-05` and a `dev` branch; Worker and `.dev.vars` use the `step-05` branch connection string.
 - [x] KV notes tools removed; Neon `pg` connection with an error listener on every Client.
 - [x] Numbered migrations `001`–`005` and `npm run migrate` (idempotent, recorded in `schema_migrations`).
 - [x] Demo data in `demo-company` and `npm run seed -- <orgId>` copy script.

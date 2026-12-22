@@ -195,8 +195,8 @@ Before taking screenshots, sign in with the same account you use for the other s
 - [x] Deployed to Cloudflare; live `/mcp` URL verified (401 challenge, metadata, sign-in page, tools).
 - [x] `NOTES.md` starts with the live `/mcp` URL, contains the 1NF/2NF/3NF walkthrough and Mermaid ER diagram, and ends with the three reflection lines.
 - [x] Screenshots `claude.png` and `chatgpt.png` captured in Claude and ChatGPT after signing in and seeding the account's company and committed in this folder.
-- [ ] Tag `step-05-done` created and pushed after the screenshots are in.
-- [ ] Google Form updated: fork URL `https://github.com/M-Adil1234/learn-mcp`, last step `05`, live URL `https://learn-mcp-step-05.adil-mcp.workers.dev/mcp` (form updated and confirmed by the learner).
+- [x] Tag `step-05-done` created and pushed after the screenshots are in.
+- [x] Google Form updated: fork URL `https://github.com/M-Adil1234/learn-mcp`, last step `05`, live URL `https://learn-mcp-step-05.adil-mcp.workers.dev/mcp` (form updated and confirmed by the learner).
 
 ## Reflection
 

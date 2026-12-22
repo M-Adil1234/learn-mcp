@@ -1,0 +1,9 @@
+﻿BETTER_AUTH_SECRET=replace-me-with-a-long-random-value
+# Local development branch owner role: only migrations, seed and test setup use this.
+NEON_DATABASE_URL=postgresql://neondb_owner:password@dev-branch-host/dbname?sslmode=require
+# Local development branch connector role: the Worker reaches Neon with this through Hyperdrive.
+NEON_CONNECTOR_URL=postgresql://mcp_connector:password@dev-branch-host/dbname?sslmode=require
+# Wrangler's local Hyperdrive binding uses this connection string for `npm run dev`.
+CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE=postgresql://mcp_connector:password@dev-branch-host/dbname?sslmode=require
+# Production branch owner role: only `npm run migrate:prod` and `npm run seed:prod` use this.
+NEON_PRODUCTION_DATABASE_URL=postgresql://neondb_owner:password@production-branch-host/dbname?sslmode=require

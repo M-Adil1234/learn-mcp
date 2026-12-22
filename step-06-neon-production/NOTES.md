@@ -259,6 +259,23 @@ check catches missing company filters in tool SQL that RLS would mask.**
   - Cleanup removed the temporary company's rows from the production branch
     (demo company still has 23 orders) and the temporary account from D1
     (0 users, 0 organizations, 0 OAuth clients remain).
+- Post-submission audit (after the learner's sign-in and screenshots):
+  - `npm test` re-run: **59 tests pass** (32 Worker/MCP + 27 database);
+    `tsc --noEmit` passes; live `/mcp` probes still return `200` status page,
+    `401` challenge with metadata, `200` metadata, `200` sign-in page and `308`
+    for `/mcp/`.
+  - Hyperdrive `get` still shows `learn-mcp-step-06-db`, origin host
+    `ep-little-firefly-bi8tv57c.c-5.ap-southeast-1.aws.neon.tech`, origin user
+    `mcp_connector`, caching disabled.
+  - Production `step-06` catalog re-checked: all 7 business tables have RLS
+    enabled and forced with the `tenant_isolation` `FOR ALL TO PUBLIC` policy;
+    `mcp_connector` has no `BYPASSRLS`; staging is read-only; neither role has
+    `TRUNCATE`; no reachable `SECURITY DEFINER` functions or views.
+  - Removed one orphaned smoke-test company from the production branch that
+    had no D1 account. Production now holds only `demo-company` and the
+    learner's company (`KJ1IOU0mwRdovNqrqNcIad4d0anuwjyI`: 6 customers, 3
+    categories, 8 products, 25 orders including the two created in Claude and
+    ChatGPT, 30 order items, 31 flat rows, 28 1NF rows).
 
 ## Commands
 
@@ -316,7 +333,11 @@ Step 06 company, then the company is seeded on the production branch with
 - [x] `NOTES.md` reflection written and screenshots `claude.png` and
       `chatgpt.png` committed.
 - [x] Tagged `step-06-done` and pushed.
-- [ ] Google Form updated with fork URL, last step `06`, live URL.
+- [x] Google Form updated with fork URL, last step `06`, live URL (submitted
+      and confirmed by the learner).
+- [x] Re-audited after submission against the README checklist: all items
+      pass; tags `step-06-done` and `step-06-done-v2` pushed (v2 records the
+      form submission in these notes).
 
 ## Reflection
 

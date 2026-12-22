@@ -171,7 +171,7 @@ npx wrangler secret put BETTER_AUTH_SECRET
 
 ## Clients and screenshots
 
-Step 05 is not a defence step (defences are at Steps 04, 08, 10, 15, 18 and capstone 21), so there is no video here. The checklist needs two screenshots committed in this folder: `claude.png` and `chatgpt.png`, each showing the model explaining the schema and answering a business question.
+Step 05 is not a defence step (defences are at Steps 04, 08, 10, 15, 18 and capstone 21), so there is no video here. The checklist needs two screenshots committed in this folder: `claude.png` and `chatgpt.png`, each showing the model explaining the schema and answering a business question. Both screenshots come from one compact prompt per client that asked for the schema and the monthly revenue together, and the private sidebar (account name and chat list) is cropped out.
 
 Suggested prompts (see `client-test-guide.md` for the full list):
 
@@ -194,8 +194,8 @@ Before taking screenshots, sign in with the same account you use for the other s
 - [x] Tests against a real test Postgres database (created and dropped per run), including tenant isolation, constraints and the deliberate `unit_price` copy.
 - [x] Deployed to Cloudflare; live `/mcp` URL verified (401 challenge, metadata, sign-in page, tools).
 - [x] `NOTES.md` starts with the live `/mcp` URL, contains the 1NF/2NF/3NF walkthrough and Mermaid ER diagram, and ends with the three reflection lines.
-- [x] Screenshots `claude.png` and `chatgpt.png` captured in Claude and ChatGPT after signing in and seeding the account's company and committed in this folder.
-- [x] Tag `step-05-done` created and pushed after the screenshots are in.
+- [x] Screenshots `claude.png` and `chatgpt.png` captured in Claude and ChatGPT after signing in and seeding the account's company and committed in this folder, with the private sidebar cropped out.
+- [x] Tags `step-05-done` and `step-05-done-v2` created and pushed after the screenshots are in.
 - [x] Google Form updated: fork URL `https://github.com/M-Adil1234/learn-mcp`, last step `05`, live URL `https://learn-mcp-step-05.adil-mcp.workers.dev/mcp` (form updated and confirmed by the learner).
 
 ## Reflection

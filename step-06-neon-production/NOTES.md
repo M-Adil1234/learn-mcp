@@ -313,11 +313,13 @@ Step 06 company, then the company is seeded on the production branch with
 - [x] Deployed to Cloudflare; live `/mcp` URL verified (status page, 401
       challenge, metadata, sign-in page, trailing-slash redirect, end-to-end
       OAuth + Hyperdrive smoke test).
-- [ ] `NOTES.md` reflection written and screenshots `claude.png` and
+- [x] `NOTES.md` reflection written and screenshots `claude.png` and
       `chatgpt.png` committed.
-- [ ] Tagged `step-06-done` and pushed.
+- [x] Tagged `step-06-done` and pushed.
 - [ ] Google Form updated with fork URL, last step `06`, live URL.
 
 ## Reflection
 
-(to be written by the learner in their own words)
+I learned how to use Hyperdrive, protect company data with RLS, and create tools that work with the database.
+The hardest part was understanding security and fixing errors, but I managed it by testing things and learning step by step.
+Next, I want to learn more about database security, SQL, and building real-world applications by myself.

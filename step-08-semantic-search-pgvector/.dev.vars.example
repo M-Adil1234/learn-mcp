@@ -1,0 +1,15 @@
+﻿BETTER_AUTH_SECRET=replace-me-with-a-long-random-value
+# Shared-tier database (the HYPERDRIVE binding).
+# Local development branch owner role: only migrations, seed and test setup use this.
+NEON_DATABASE_URL=postgresql://neondb_owner:password@shared-dev-branch-host/dbname?sslmode=require
+# Local development branch connector role: the Worker reaches Neon with this through Hyperdrive.
+NEON_CONNECTOR_URL=postgresql://mcp_connector:password@shared-dev-branch-host/dbname?sslmode=require
+# Wrangler's local Hyperdrive binding uses this connection string for `npm run dev`.
+CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE=postgresql://mcp_connector:password@shared-dev-branch-host/dbname?sslmode=require
+# Production branch owner role: only `npm run migrate:prod` and `npm run seed:prod` use this.
+NEON_PRODUCTION_DATABASE_URL=postgresql://neondb_owner:password@shared-production-branch-host/dbname?sslmode=require
+# Enterprise-tier dedicated database (the HYPERDRIVE_ENTERPRISE binding), on its own Neon branch/database.
+NEON_ENTERPRISE_DATABASE_URL=postgresql://neondb_owner:password@enterprise-dev-branch-host/dbname?sslmode=require
+NEON_ENTERPRISE_CONNECTOR_URL=postgresql://mcp_connector:password@enterprise-dev-branch-host/dbname?sslmode=require
+CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE_ENTERPRISE=postgresql://mcp_connector:password@enterprise-dev-branch-host/dbname?sslmode=require
+NEON_PRODUCTION_ENTERPRISE_DATABASE_URL=postgresql://neondb_owner:password@enterprise-production-branch-host/dbname?sslmode=require

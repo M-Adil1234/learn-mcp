@@ -230,11 +230,9 @@ Screenshots are committed as `claude.png` and `chatgpt.png`:
   new-customer discount and then saying the company policies do not cover
   bringing pets into the office.
 
-> PENDING: defence video link to be added before tagging `step-08-done`.
-
 ## Defence video
 
-Defence video link: _pending_
+Defence video link: https://youtu.be/NucgxngsAFo
 
 ## Commands
 
@@ -255,7 +253,7 @@ npm run deploy
 
 ## Submission checklist
 
-- [ ] Fork synced with the bootcamp repo.
+- [x] Fork synced with the bootcamp repo.
 - [x] All Step 08 code is in `step-08-semantic-search-pgvector/`.
 - [x] No secrets committed: `.dev.vars.example` only, `.dev.vars` and `.cloudflare/` ignored.
 - [x] Deployed to own Cloudflare account; `/mcp` URL works.
@@ -263,11 +261,11 @@ npm run deploy
 - [x] Tenant isolation: forced RLS on passages/embeddings; tests prove one company's search never returns another's passage.
 - [x] Works in claude.ai or Claude Desktop (`claude.png`).
 - [x] Works in ChatGPT custom MCP server (`chatgpt.png`).
-- [ ] Project defence recorded (up to five minutes) and link added to NOTES.md.
+- [x] Project defence recorded (up to five minutes) and link added to NOTES.md.
 - [x] Screenshots `claude.png` and `chatgpt.png` committed showing a cited policy answer and an abstention in both clients.
 - [x] NOTES.md starts with this step's live `/mcp` URL.
 - [x] NOTES.md ends with three reflection lines.
-- [ ] Tagged `step-08-done` and pushed.
+- [x] Tagged `step-08-done` and pushed.
 - [ ] Google Form updated with fork URL, last step `08`, and Step 08 live URL.
 
 ## Reflection

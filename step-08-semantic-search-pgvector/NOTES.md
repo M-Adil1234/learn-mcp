@@ -221,11 +221,16 @@ Prompts exercised:
   (`prd_b1e2d8af50b0`).
 - Same question asked by each company gets each company's own discount rule.
 
-Screenshots are committed as `claude.png` and `chatgpt.png` showing a cited
-policy answer and an abstention in Claude and ChatGPT.
+Screenshots are committed as `claude.png` and `chatgpt.png`:
 
-> PENDING: live Claude/ChatGPT screenshots and video link to be added before
-> tagging `step-08-done`.
+- `claude.png` shows Claude citing `discount-policy.md` line 1 for the 20%
+  new-customer discount and then saying the sales policies do not cover bringing
+  pets into the office.
+- `chatgpt.png` shows ChatGPT citing `discount-policy.md` line 1 for the 20%
+  new-customer discount and then saying the company policies do not cover
+  bringing pets into the office.
+
+> PENDING: defence video link to be added before tagging `step-08-done`.
 
 ## Defence video
 
@@ -256,10 +261,10 @@ npm run deploy
 - [x] Deployed to own Cloudflare account; `/mcp` URL works.
 - [x] `evals/retrieval.json` runs in CI; NOTES records 10/10 found-in-top-three, 2/2 abstentions and threshold 0.6.
 - [x] Tenant isolation: forced RLS on passages/embeddings; tests prove one company's search never returns another's passage.
-- [ ] Works in claude.ai or Claude Desktop (live connector tested, screenshot pending).
-- [ ] Works in ChatGPT custom MCP server (live connector tested, screenshot pending).
+- [x] Works in claude.ai or Claude Desktop (`claude.png`).
+- [x] Works in ChatGPT custom MCP server (`chatgpt.png`).
 - [ ] Project defence recorded (up to five minutes) and link added to NOTES.md.
-- [ ] Screenshots `claude.png` and `chatgpt.png` committed showing a cited policy answer and an abstention in both clients.
+- [x] Screenshots `claude.png` and `chatgpt.png` committed showing a cited policy answer and an abstention in both clients.
 - [x] NOTES.md starts with this step's live `/mcp` URL.
 - [x] NOTES.md ends with three reflection lines.
 - [ ] Tagged `step-08-done` and pushed.

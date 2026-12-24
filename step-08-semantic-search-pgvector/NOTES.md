@@ -21,7 +21,7 @@ its own Worker and Cloudflare resources, so Steps 01-07 keep running unchanged.
 | Settings cache | Workers KV `CACHE` = `learn-mcp-step-08-cache` (`b7f7d7bd77864a6bbe3f9f6104fc043c`), keys `org:<orgId>:settings` |
 | Embeddings | Workers AI binding `AI`, model `@cf/baai/bge-m3` (1,024 dimensions) for policy passages, product descriptions and user queries |
 | Migration | `db/migrations/010_semantic_search.sql` |
-| Question set and CI | `evals/retrieval.json`, `scripts/eval-retrieval.mjs`, `.github/workflows/retrieval-eval.yml` |
+| Question set and CI | `evals/retrieval.json`, `scripts/eval-retrieval.mjs`, root `.github/workflows/retrieval-eval.yml` |
 | Policy corpus loader | `policies/manifest.json`, `policies/stockroom-demo/`, `policies/stockroom-enterprise/`, `scripts/embed.mjs` |
 | Tests | `test/retrieval.test.ts`, updated `test/sales.test.ts`, `test/tenancy/tenancy.test.ts`, `test-db/security.test.ts`, `test-db/schema.test.ts` |
 
@@ -115,7 +115,9 @@ Results with `EMBED_DETERMINISTIC=1` (used by CI):
 - Found in top 3: **10/10** (minimum 10)
 - Correct abstentions: **2/2** (minimum 2)
 
-`.github/workflows/retrieval-eval.yml` runs on Node 24, `npm ci`, then
+The workflow lives at the repository root in `.github/workflows/retrieval-eval.yml`
+(GitHub only reads workflow files from the root `.github/workflows/` directory).
+It runs on Node 24, `npm ci` in this step's folder, then
 `EMBED_DETERMINISTIC=1 npm run eval:retrieval`; any drop below either minimum
 exits non-zero and fails CI. No network or Cloudflare credentials are needed.
 

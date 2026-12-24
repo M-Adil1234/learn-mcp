@@ -266,7 +266,7 @@ npm run deploy
 - [x] NOTES.md starts with this step's live `/mcp` URL.
 - [x] NOTES.md ends with three reflection lines.
 - [x] Tagged `step-08-done` and pushed.
-- [ ] Google Form updated with fork URL, last step `08`, and Step 08 live URL.
+- [x] Google Form updated with the fork URL `https://github.com/M-Adil1234/learn-mcp`, last step `08`, and Step 08 live URL `https://learn-mcp-step-08.adil-mcp.workers.dev/mcp` (submitted and confirmed by the learner).
 
 ## Reflection
 

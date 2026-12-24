@@ -194,10 +194,10 @@ reconnecting to switch companies, cross-company order id refused, and optional
 enterprise promotion with how to confirm which database each company's queries
 reached.
 
-- [ ] Tested in Claude and ChatGPT with two users in different companies and a
+- [x] Tested in Claude and ChatGPT with two users in different companies and a
       cross-company refusal; screenshots committed as `claude.png` and
       `chatgpt.png` (private areas cropped).
-- [ ] Tagged `step-07-done` and pushed.
+- [x] Tagged `step-07-done` and pushed.
 - [ ] Google Form updated with the fork URL, last step `07`, and the Step 07
       live URL.
 

@@ -198,8 +198,10 @@ reached.
       cross-company refusal; screenshots committed as `claude.png` and
       `chatgpt.png` (private areas cropped).
 - [x] Tagged `step-07-done` and pushed.
-- [ ] Google Form updated with the fork URL, last step `07`, and the Step 07
-      live URL.
+- [x] Google Form updated with the fork URL
+      `https://github.com/M-Adil1234/learn-mcp`, last step `07`, and the Step 07
+      live URL `https://learn-mcp-step-07.adil-mcp.workers.dev/mcp` (submitted
+      and confirmed by the learner).
 
 ## Commands
 

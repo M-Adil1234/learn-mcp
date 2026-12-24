@@ -30,13 +30,13 @@ const TARGETS = [
 for (const target of TARGETS) {
 	if (!process.env[target.ownerEnv]) {
 		console.error(
-			`${target.ownerEnv} is required for the ${target.label} test database. Add it to step-07-multi-tenancy/.dev.vars, or set it in the environment.`,
+			`${target.ownerEnv} is required for the ${target.label} test database. Add it to step-08-semantic-search-pgvector/.dev.vars, or set it in the environment.`,
 		);
 		process.exit(1);
 	}
 	if (!process.env[target.connectorEnv]) {
 		console.error(
-			`${target.connectorEnv} is required for the ${target.label} test database. Add the connector role's connection string to step-07-multi-tenancy/.dev.vars.`,
+			`${target.connectorEnv} is required for the ${target.label} test database. Add the connector role's connection string to step-08-semantic-search-pgvector/.dev.vars.`,
 		);
 		process.exit(1);
 	}

@@ -56,6 +56,7 @@ describe("migrations and the flat spreadsheet", () => {
 			"007_row_level_security.sql",
 			"008_paging_indexes.sql",
 			"009_company_settings.sql",
+			"010_semantic_search.sql",
 		]);
 	});
 
@@ -79,10 +80,43 @@ describe("migrations and the flat spreadsheet", () => {
 				"007_row_level_security.sql",
 				"008_paging_indexes.sql",
 				"009_company_settings.sql",
+			"010_semantic_search.sql",
 			]);
 		} finally {
 			await enterprise.end().catch(() => {});
 		}
+	});
+
+	it("adds pgvector policy tables and product descriptions for every company", async () => {
+		expect(await columnNames("policy_documents")).toEqual([
+			"org_id",
+			"document_id",
+			"title",
+			"updated_at",
+			"updated_by",
+		]);
+		expect(await columnNames("policy_passages")).toEqual([
+			"org_id",
+			"document_id",
+			"line",
+			"content",
+			"embedding",
+		]);
+		const extension = await client.query(
+			"SELECT extname FROM pg_extension WHERE extname = 'vector'",
+		);
+		expect(extension.rows).toEqual([{ extname: "vector" }]);
+		const described = await client.query(
+			`SELECT COUNT(*)::int AS count FROM public.products
+			 WHERE org_id = 'demo-company' AND description <> ''`,
+		);
+		expect(described.rows[0].count).toBe(8);
+		const embeddingType = await client.query(
+			`SELECT udt_name FROM information_schema.columns
+			 WHERE table_schema = 'public' AND table_name = 'policy_passages'
+			   AND column_name = 'embedding'`,
+		);
+		expect(embeddingType.rows).toEqual([{ udt_name: "vector" }]);
 	});
 
 	it("loads the messy flat spreadsheet with repeated facts and multi-value cells", async () => {
@@ -143,6 +177,8 @@ describe("normal forms", () => {
 			"name",
 			"unit_price",
 			"category_id",
+			"description",
+			"description_embedding",
 		]);
 		const duplicates = await client.query(
 			`SELECT COUNT(*)::int AS count FROM public.categories
@@ -414,6 +450,8 @@ describe("read-only query functions", () => {
 			"name",
 			"unit_price",
 			"category_id",
+			"description",
+			"description_embedding",
 		]);
 		expect(schema.notes).toHaveLength(3);
 	});

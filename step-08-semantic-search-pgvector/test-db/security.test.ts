@@ -2,8 +2,10 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { Client } from "pg";
 import { runTenantTransaction } from "../src/db";
 import { COMPANY_SETTINGS_QUERIES } from "../src/company-settings-sql";
+import { deterministicEmbedding } from "../src/embed";
 import { ORDER_QUERIES } from "../src/orders";
 import { missingTenantFilter, queryHasTenantFilter } from "../src/query-check";
+import { RETRIEVAL_QUERIES } from "../src/retrieval-sql";
 import { TENANT_QUERIES } from "../src/sales";
 import { copyDemoCompany } from "../src/seed";
 
@@ -19,6 +21,8 @@ const BUSINESS_TABLES = [
 	"public.orders",
 	"public.order_items",
 	"public.company_settings",
+	"public.policy_documents",
+	"public.policy_passages",
 	"staging.flat_sales",
 	"staging.sales_1nf",
 ];
@@ -29,9 +33,11 @@ const PUBLIC_TABLES = [
 	"public.products",
 	"public.orders",
 	"public.order_items",
+	"public.policy_passages",
 ];
 
 const SETTINGS_TABLE = "public.company_settings";
+const POLICY_DOCUMENTS_TABLE = "public.policy_documents";
 
 const suffix = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
 const ORG_A = `matrix-a-${suffix}`;
@@ -137,6 +143,35 @@ beforeAll(async () => {
 			[ORG_B, `owner-${ORG_B}`],
 		),
 	);
+
+	// One policy document and one passage per company, with a marker unique to
+	// each company, so the data matrix proves passage isolation too.
+	for (const [orgId, marker] of [
+		[ORG_A, "Company A policy: discounts up to 20%."],
+		[ORG_B, "Company B policy: discounts up to 5%."],
+	] as Array<[string, string]>) {
+		await withOwnerTenant(orgId, async (client) => {
+			await client.query(
+				`INSERT INTO public.policy_documents (org_id, document_id, title, updated_by)
+				 VALUES ($1, 'discount-policy.md', $2, $1)`,
+				[orgId, `Policy for ${orgId}`],
+			);
+			await client.query(
+				`INSERT INTO public.policy_passages (org_id, document_id, line, content, embedding)
+				 VALUES ($1, 'discount-policy.md', 1, $2, $3::vector)`,
+				[orgId, marker, JSON.stringify(deterministicEmbedding(marker))],
+			);
+		});
+	}
+	// A document for company B used by the cross-company insert attempt below,
+	// so that attempt fails on row-level security, not on a foreign key.
+	await withOwnerTenant(ORG_B, (client) =>
+		client.query(
+			`INSERT INTO public.policy_documents (org_id, document_id, title, updated_by)
+			 VALUES ($1, 'cross-tenant-target.md', 'Cross target', $1)`,
+			[ORG_B],
+		),
+	);
 });
 
 afterAll(async () => {
@@ -182,6 +217,24 @@ describe("least-privilege connector role", () => {
 				[SETTINGS_TABLE, privilege],
 			);
 			expect(denied.rows[0].allowed, `${SETTINGS_TABLE} ${privilege}`).toBe(false);
+		}
+		for (const privilege of ["SELECT", "INSERT", "UPDATE"]) {
+			const allowed = await owner.query(
+				"SELECT has_table_privilege('mcp_connector', $1, $2) AS allowed",
+				[POLICY_DOCUMENTS_TABLE, privilege],
+			);
+			expect(allowed.rows[0].allowed, `${POLICY_DOCUMENTS_TABLE} ${privilege}`).toBe(
+				true,
+			);
+		}
+		for (const privilege of ["DELETE", "TRUNCATE"]) {
+			const denied = await owner.query(
+				"SELECT has_table_privilege('mcp_connector', $1, $2) AS allowed",
+				[POLICY_DOCUMENTS_TABLE, privilege],
+			);
+			expect(denied.rows[0].allowed, `${POLICY_DOCUMENTS_TABLE} ${privilege}`).toBe(
+				false,
+			);
 		}
 		for (const table of ["staging.flat_sales", "staging.sales_1nf"]) {
 			const select = await owner.query(
@@ -343,6 +396,33 @@ describe("data matrix (book lesson 19.12)", () => {
 				]),
 			),
 		).rejects.toThrow(/permission denied/i);
+
+		// Policy rows: another company's documents and passages are invisible and
+		// cannot be updated or deleted through the connector role.
+		const otherDocuments = await withConnectorTenant(ORG_A, (client) =>
+			client.query("SELECT document_id FROM public.policy_documents WHERE org_id = $1", [
+				ORG_B,
+			]),
+		);
+		expect(otherDocuments.rowCount).toBe(0);
+		const updatedDocument = await withConnectorTenant(ORG_A, (client) =>
+			client.query(
+				"UPDATE public.policy_documents SET title = 'hacked' WHERE org_id = $1 RETURNING document_id",
+				[ORG_B],
+			),
+		);
+		expect(updatedDocument.rowCount).toBe(0);
+		const deletedPassage = await withConnectorTenant(ORG_A, (client) =>
+			client.query("DELETE FROM public.policy_passages WHERE org_id = $1 RETURNING line", [
+				ORG_B,
+			]),
+		);
+		expect(deletedPassage.rowCount).toBe(0);
+		await expect(
+			withConnectorTenant(ORG_A, (client) =>
+				client.query("DELETE FROM public.policy_documents WHERE org_id = $1", [ORG_A]),
+			),
+		).rejects.toThrow(/permission denied/i);
 	});
 
 	it("company A cannot insert or move rows into company B in any public table", async () => {
@@ -398,6 +478,22 @@ describe("data matrix (book lesson 19.12)", () => {
 				table: SETTINGS_TABLE,
 				sql: "INSERT INTO public.company_settings (org_id, currency, updated_by) VALUES ($1, 'EUR', 'cross')",
 				values: [ORG_B],
+			},
+			{
+				table: "public.policy_documents",
+				sql: "INSERT INTO public.policy_documents (org_id, document_id, title, updated_by) VALUES ($1, $2, $3, $4)",
+				values: [ORG_B, `cross-${unique}.md`, "Cross", "cross"],
+			},
+			{
+				table: "public.policy_passages",
+				sql: "INSERT INTO public.policy_passages (org_id, document_id, line, content, embedding) VALUES ($1, $2, $3, $4, $5::vector)",
+				values: [
+					ORG_B,
+					"cross-tenant-target.md",
+					1,
+					"Cross-tenant passage",
+					JSON.stringify(deterministicEmbedding("Cross-tenant passage")),
+				],
 			},
 		];
 
@@ -530,6 +626,7 @@ describe("query check", () => {
 			...TENANT_QUERIES,
 			...ORDER_QUERIES,
 			...COMPANY_SETTINGS_QUERIES,
+			...RETRIEVAL_QUERIES,
 		];
 		expect(allQueries.length).toBeGreaterThanOrEqual(30);
 		expect(missingTenantFilter(allQueries)).toEqual([]);

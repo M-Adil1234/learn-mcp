@@ -46,10 +46,16 @@ import {
 	listOrders,
 	type OrderRow,
 } from "./orders";
+import {
+	PolicyDocumentError,
+	addPolicyDocument,
+	findProducts,
+	searchSalesPolicy,
+} from "./retrieval";
 
-const SERVER_NAME = "learn-mcp-step-07";
+const SERVER_NAME = "learn-mcp-step-08";
 const SERVER_VERSION = "1.0.0";
-const LIVE_MCP_URL = "https://learn-mcp-step-07.adil-mcp.workers.dev/mcp";
+const LIVE_MCP_URL = "https://learn-mcp-step-08.adil-mcp.workers.dev/mcp";
 
 /**
  * Access-token claims for the current MCP request. Identity comes from the
@@ -443,6 +449,92 @@ const removeMemberOutput = z.object({
 	note: z.string(),
 });
 
+const searchSalesPolicyInput = z.strictObject({
+	question: z
+		.string()
+		.trim()
+		.min(1)
+		.max(1000)
+		.describe("The user's question about company sales policies, in their own words."),
+});
+
+const policyPassageOutput = z.object({
+	document: z.string().describe("Document id to cite, for example discount-policy.md."),
+	line: z.number().int().describe("1-based line number of the numbered rule in the document."),
+	content: z.string().describe("The rule text."),
+	similarity: z.number().describe("Cosine similarity to the question, from 0 to 1."),
+});
+
+const searchSalesPolicyOutput = z.object({
+	query: z.string(),
+	abstained: z.boolean(),
+	threshold: z.number(),
+	passages: z.array(policyPassageOutput),
+	message: z.string(),
+});
+
+const findProductsInput = z.strictObject({
+	need: z
+		.string()
+		.trim()
+		.min(1)
+		.max(500)
+		.describe("What the user needs, in their own words, for example 'something to keep vaccines cold'."),
+	limit: z
+		.number()
+		.int()
+		.min(1)
+		.max(10)
+		.optional()
+		.describe("Maximum products to return, 1 to 10. Default 5."),
+});
+
+const productMatchOutput = z.object({
+	product_id: z.string(),
+	name: z.string(),
+	description: z.string(),
+	unit_price: z.string(),
+	similarity: z.number(),
+	keyword_match: z.boolean().describe("True when the query named this product's exact product id."),
+});
+
+const findProductsOutput = z.object({
+	query: z.string(),
+	products: z.array(productMatchOutput),
+	count: z.number().int(),
+	message: z.string(),
+});
+
+const addPolicyDocumentInput = z.strictObject({
+	document_id: z
+		.string()
+		.min(1)
+		.max(100)
+		.regex(/^[a-zA-Z0-9][a-zA-Z0-9._-]*$/)
+		.describe("Stable document id used in citations, for example discount-policy.md. Reuse it to replace a document."),
+	title: z
+		.string()
+		.min(1)
+		.max(200)
+		.optional()
+		.describe("Human-readable document title. Defaults to document_id."),
+	content: z
+		.string()
+		.min(1)
+		.max(100000)
+		.describe("Document text with one numbered rule per line ('1. ...', '2. ...'). One passage is stored per rule."),
+});
+
+const addPolicyDocumentOutput = z.object({
+	documentId: z.string(),
+	title: z.string(),
+	passagesStored: z.number().int(),
+	lines: z.array(z.number().int()),
+	replacedExisting: z.boolean(),
+	updatedBy: z.string(),
+	note: z.string(),
+});
+
 function describeSchemaText(result: Awaited<ReturnType<typeof describeSchema>>): string {
 	const lines: string[] = [];
 	for (const table of result.tables) {
@@ -523,7 +615,11 @@ function safeToolError(
 	error: unknown,
 	message = "The database request failed. Please try again.",
 ): { content: Array<{ type: "text"; text: string }>; isError: true } {
-	if (error instanceof OrderValidationError || error instanceof CompanySettingsError) {
+	if (
+		error instanceof OrderValidationError ||
+		error instanceof CompanySettingsError ||
+		error instanceof PolicyDocumentError
+	) {
 		return toolError(error.message);
 	}
 	logDatabaseError(scope, error);
@@ -561,6 +657,44 @@ function orderText(order: OrderRow): string {
 		)
 		.join("; ");
 	return `- ${order.order_id} | ${order.ordered_at} | customer ${order.customer_id} ${order.customer_name} <${order.customer_email}> | total ${order.total} | ${items}`;
+}
+
+function searchSalesPolicyText(
+	result: Awaited<ReturnType<typeof searchSalesPolicy>>,
+): string {
+	if (result.abstained) {
+		return `No policy passage was close enough for the question: "${result.query}" (best similarity below ${result.threshold}).\n${result.message}`;
+	}
+	return [
+		`Policy passages for: "${result.query}" (threshold ${result.threshold})`,
+		...result.passages.map(
+			(passage) =>
+				`- ${passage.document} line ${passage.line} (similarity ${passage.similarity}): ${passage.content}`,
+		),
+		result.message,
+	].join("\n");
+}
+
+function findProductsText(
+	result: Awaited<ReturnType<typeof findProducts>>,
+): string {
+	if (result.count === 0) {
+		return `No products matched: "${result.query}".\n${result.message}`;
+	}
+	return [
+		`Products matching: "${result.query}"`,
+		...result.products.map(
+			(product) =>
+				`- ${product.name} (${product.product_id}) | ${product.unit_price} | similarity ${product.similarity}${product.keyword_match ? " | exact product id match" : ""} | ${product.description}`,
+		),
+		result.message,
+	].join("\n");
+}
+
+function addPolicyDocumentText(
+	result: Awaited<ReturnType<typeof addPolicyDocument>>,
+): string {
+	return `Saved policy document ${result.documentId} ("${result.title}") with ${result.passagesStored} passage(s) on line(s) ${result.lines.join(", ")}. ${result.replacedExisting ? "The previous version was replaced." : "This is a new document."} ${result.note}`;
 }
 
 /** Organization adapter bound to Better Auth's database inside the Worker. */
@@ -1162,6 +1296,111 @@ function buildServer(): McpServer {
 		},
 	);
 
+	server.registerTool(
+		"search_sales_policy",
+		{
+			title: "Search company sales policies by meaning",
+			description:
+				"Search the signed-in user's company sales policies (discounts, returns, credit terms) by meaning. Use it for policy questions such as 'can I give a new customer a discount?' or 'when is an invoice on credit hold?'. Returns up to three passages, each with document, line number and similarity. Always cite the document and line in your answer, for example 'discount-policy.md line 1', and answer only from the returned passages. When nothing is close enough the result has abstained: true and no passages: tell the user plainly that the company's policies do not cover the question, and do not guess or answer from general knowledge. Read-only and scoped to the caller's company.",
+			inputSchema: searchSalesPolicyInput,
+			outputSchema: searchSalesPolicyOutput,
+			annotations: {
+				readOnlyHint: true,
+				destructiveHint: false,
+				idempotentHint: true,
+				openWorldHint: false,
+			},
+		},
+		async ({ question }) => {
+			try {
+				const tenant = requireTenant();
+				const result = await searchSalesPolicy(env, tenant, question);
+				return {
+					content: [{ type: "text", text: searchSalesPolicyText(result) }],
+					structuredContent: result,
+				};
+			} catch (error) {
+				return safeToolError(
+					"search_sales_policy failed",
+					error,
+					"The policy search failed. Please try again.",
+				);
+			}
+		},
+	);
+
+	server.registerTool(
+		"find_products",
+		{
+			title: "Find products by meaning",
+			description:
+				"Find products for the signed-in user's company by meaning from their descriptions. Use it when the user describes what they need in their own words (for example 'something to keep vaccines cold' or 'help getting a new team started') rather than naming an exact product. Returns matching products with product id, name, description, unit price and similarity; be aware that exact product ids also match by keyword. Recommend only products returned here, mention each product by name, and say plainly when nothing fits. Read-only and scoped to the caller's company.",
+			inputSchema: findProductsInput,
+			outputSchema: findProductsOutput,
+			annotations: {
+				readOnlyHint: true,
+				destructiveHint: false,
+				idempotentHint: true,
+				openWorldHint: false,
+			},
+		},
+		async ({ need, limit }) => {
+			try {
+				const tenant = requireTenant();
+				const result = await findProducts(env, tenant, need, limit);
+				return {
+					content: [{ type: "text", text: findProductsText(result) }],
+					structuredContent: result,
+				};
+			} catch (error) {
+				return safeToolError(
+					"find_products failed",
+					error,
+					"The product search failed. Please try again.",
+				);
+			}
+		},
+	);
+
+	// Admin-only: add or replace one numbered-rule policy document.
+	server.registerTool(
+		"add_policy_document",
+		{
+			title: "Add or replace a company policy document",
+			description:
+				"Admin-only. Add or replace one company policy document for the signed-in user's company. Splits content into one passage per numbered rule ('1. ...', '2. ...'), embeds every rule through the Worker's AI binding and stores the document and its passages, replacing the previous version of the same document_id in one transaction. Reuse the same document_id to update an existing document. Returns clear errors for non-admin members, oversized documents and documents without numbered rules. Never accepts a company id.",
+			inputSchema: addPolicyDocumentInput,
+			outputSchema: addPolicyDocumentOutput,
+			annotations: {
+				readOnlyHint: false,
+				destructiveHint: true,
+				idempotentHint: true,
+				openWorldHint: false,
+			},
+		},
+		async (input) => {
+			const tenant = requireTenant();
+			if (!isAdmin(tenant)) {
+				return forbidden(
+					"only company admins can add or replace policy documents. Ask an admin of your company to change policies.",
+				);
+			}
+			try {
+				const result = await addPolicyDocument(env, tenant, input);
+				return {
+					content: [{ type: "text", text: addPolicyDocumentText(result) }],
+					structuredContent: result,
+				};
+			} catch (error) {
+				return safeToolError(
+					"add_policy_document failed",
+					error,
+					"The policy document could not be saved. Please try again.",
+				);
+			}
+		},
+	);
+
 	// Tenant-scoped resource: the caller's company settings.
 	server.registerResource(
 		"company-settings",
@@ -1394,7 +1633,7 @@ const statusPage = `<!doctype html>
 		<tr><th>Sign-in</th><td>OAuth 2.1 via Better Auth; your first sign-in creates a personal company. One token speaks for one company; reconnect to switch.</td></tr>
 		<tr><th>Tenancy</th><td>One tenant context per request from the verified token; shared-tier companies use the shared Neon database with row-level security, enterprise companies use a dedicated Neon database through their own Hyperdrive binding</td></tr>
 		<tr><th>Database access</th><td>Cloudflare Hyperdrive in front of Neon, query caching disabled, least-privilege connector role, row-level security forced on every business table</td></tr>
-		<tr><th>Storage</th><td>Business data in Neon Postgres (5 normalized tables + staging + company settings); auth data and the tenant registry in D1, binding <code>AUTH_DB</code>; cached company settings in KV, binding <code>CACHE</code></td></tr>
+		<tr><th>Storage</th><td>Business data in Neon Postgres (5 normalized tables + staging + company settings + pgvector policy documents, passages and product description embeddings); auth data and the tenant registry in D1, binding <code>AUTH_DB</code>; cached company settings in KV, binding <code>CACHE</code>; embeddings through Workers AI binding <code>AI</code> (<code>@cf/baai/bge-m3</code>, 1,024 dimensions)</td></tr>
 		<tr><th>describe_schema</th><td>explains the tables, columns and keys (read-only)</td></tr>
 		<tr><th>answer_business_question</th><td>answers one of ten named business questions with fixed SQL (read-only)</td></tr>
 		<tr><th>compare_designs</th><td>compares the flat spreadsheet with the normalized schema and shows anomalies (read-only)</td></tr>
@@ -1407,6 +1646,9 @@ const statusPage = `<!doctype html>
 		<tr><th>list_company_members</th><td>admin-only: lists members with membership ids</td></tr>
 		<tr><th>invite_member</th><td>admin-only: creates an invitation and returns an accept link; no email is sent</td></tr>
 		<tr><th>remove_member</th><td>admin-only: removes a member; their next call is refused</td></tr>
+		<tr><th>search_sales_policy</th><td>searches the company's policy passages by meaning, cites document and line, or abstains below the threshold (read-only)</td></tr>
+		<tr><th>find_products</th><td>finds products by meaning from their descriptions, with exact product-id keyword matches ranked first (read-only)</td></tr>
+		<tr><th>add_policy_document</th><td>admin-only: splits a numbered-rule document into passages, embeds through Workers AI and replaces the document in one transaction</td></tr>
 	</table>
 	<p>Resources: <code>sales://company/settings</code> and <code>sales://orders/{orderId}</code>.
 	Prompts: <code>company_overview</code> and <code>order_review</code> (with an order id).</p>

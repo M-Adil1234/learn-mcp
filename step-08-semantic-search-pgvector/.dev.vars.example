@@ -13,3 +13,10 @@ NEON_ENTERPRISE_DATABASE_URL=postgresql://neondb_owner:password@enterprise-dev-b
 NEON_ENTERPRISE_CONNECTOR_URL=postgresql://mcp_connector:password@enterprise-dev-branch-host/dbname?sslmode=require
 CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE_ENTERPRISE=postgresql://mcp_connector:password@enterprise-dev-branch-host/dbname?sslmode=require
 NEON_PRODUCTION_ENTERPRISE_DATABASE_URL=postgresql://neondb_owner:password@enterprise-production-branch-host/dbname?sslmode=require
+# Workers AI REST token used only by `npm run embed` (and the real-model eval on
+# your machine). It is named WORKERS_AI_API_TOKEN, not CLOUDFLARE_API_TOKEN,
+# because cf reads CLOUDFLARE_API_TOKEN for deploys. This token is not a Worker
+# secret: the deployed Worker embeds through its AI binding instead.
+WORKERS_AI_API_TOKEN=replace-me-with-a-workers-ai-api-token
+# Optional: Cloudflare account id for the Workers AI REST call in `npm run embed`.
+CLOUDFLARE_ACCOUNT_ID=replace-me-with-your-cloudflare-account-id

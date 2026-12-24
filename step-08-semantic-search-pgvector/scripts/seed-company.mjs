@@ -29,7 +29,7 @@ const connectionEnv = enterprise
 const connectionString = process.env[connectionEnv];
 if (!connectionString) {
 	console.error(
-		`${connectionEnv} is required. Add it to step-07-multi-tenancy/.dev.vars (see .dev.vars.example) or set it in the environment.`,
+		`${connectionEnv} is required. Add it to step-08-semantic-search-pgvector/.dev.vars (see .dev.vars.example) or set it in the environment.`,
 	);
 	process.exit(1);
 }
@@ -48,7 +48,7 @@ const seedTables = [
 	{ name: "public.categories", columns: ["category_id", "name"] },
 	{
 		name: "public.products",
-		columns: ["product_id", "name", "category_id", "unit_price"],
+		columns: ["product_id", "name", "category_id", "unit_price", "description"],
 	},
 	{
 		name: "public.orders",

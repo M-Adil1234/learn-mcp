@@ -38,7 +38,11 @@ const migrations = await readD1Migrations("./migrations");
 export default defineConfig({
 	plugins: [
 		cloudflareTest({
-			wrangler: { configPath: "./wrangler.jsonc" },
+			config: true,
+			// CI and unit tests never call Cloudflare. The deterministic test
+			// embedder is selected by EMBED_DETERMINISTIC, and the real Workers AI
+			// binding is exercised only by `npm run embed` with a token.
+			remoteBindings: false,
 			miniflare: {
 				// Test-only values. The deployed Worker gets BETTER_AUTH_SECRET
 				// from a Worker secret and reaches Neon only through Hyperdrive.
@@ -48,6 +52,7 @@ export default defineConfig({
 					BETTER_AUTH_URL: "https://example.com",
 					NEON_DATABASE_URL: sharedOwnerUrl,
 					NEON_ENTERPRISE_DATABASE_URL: enterpriseOwnerUrl,
+					EMBED_DETERMINISTIC: "1",
 					TEST_MIGRATIONS: migrations,
 				},
 				// Local stand-ins for the production Hyperdrive configs: the

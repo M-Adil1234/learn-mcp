@@ -52,6 +52,7 @@ describe("sales tools", () => {
 		expect(listed.status).toBe(200);
 		const tools = (listed.body.result?.tools ?? []) as Array<{
 			name: string;
+			description?: string;
 			annotations?: {
 				readOnlyHint?: boolean;
 				destructiveHint?: boolean;
@@ -64,7 +65,7 @@ describe("sales tools", () => {
 			};
 		}>;
 		const names = tools.map((tool) => tool.name);
-		expect(names).toHaveLength(12);
+		expect(names).toHaveLength(15);
 		expect(names).toEqual(
 			expect.arrayContaining([
 				"describe_schema",
@@ -79,6 +80,9 @@ describe("sales tools", () => {
 				"list_company_members",
 				"invite_member",
 				"remove_member",
+				"search_sales_policy",
+				"find_products",
+				"add_policy_document",
 			]),
 		);
 		expect(names).not.toContain("list_notes");
@@ -114,6 +118,8 @@ describe("sales tools", () => {
 			"list_my_companies",
 			"get_company_settings",
 			"list_company_members",
+			"search_sales_policy",
+			"find_products",
 		];
 		for (const name of readOnlyTools) {
 			const tool = tools.find((entry) => entry.name === name);
@@ -156,6 +162,17 @@ describe("sales tools", () => {
 			destructiveHint: true,
 			idempotentHint: false,
 		});
+		expect(
+			tools.find((tool) => tool.name === "add_policy_document")?.annotations,
+		).toMatchObject({
+			readOnlyHint: false,
+			destructiveHint: true,
+			idempotentHint: true,
+		});
+		const searchTool = tools.find((tool) => tool.name === "search_sales_policy");
+		expect(String(searchTool?.description)).toMatch(/cite/i);
+		const productsTool = tools.find((tool) => tool.name === "find_products");
+		expect(String(productsTool?.description)).toMatch(/product/i);
 
 		const answer = tools.find(
 			(tool) => tool.name === "answer_business_question",

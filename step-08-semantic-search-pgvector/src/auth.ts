@@ -1,4 +1,4 @@
-﻿import { env } from "cloudflare:workers";
+import { env } from "cloudflare:workers";
 import { betterAuth } from "better-auth";
 import { jwt, organization } from "better-auth/plugins";
 import { cimd } from "@better-auth/cimd";
@@ -11,7 +11,7 @@ import { fetchClientMetadataResource } from "./oauth-network";
  * `BETTER_AUTH_URL=http://localhost:8787` in `.dev.vars` lets `npm run dev`
  * run the same OAuth flow locally.
  */
-const DEFAULT_BASE_URL = "https://learn-mcp-step-07.adil-mcp.workers.dev";
+const DEFAULT_BASE_URL = "https://learn-mcp-step-08.adil-mcp.workers.dev";
 export const BASE_URL = (process.env.BETTER_AUTH_URL || DEFAULT_BASE_URL).replace(
 	/\/+$/,
 	"",
@@ -23,7 +23,7 @@ function readSecret(): string {
 	const secret = process.env.BETTER_AUTH_SECRET;
 	if (!secret || secret.length < 32) {
 		throw new Error(
-			"BETTER_AUTH_SECRET is missing or shorter than 32 characters. Set a long random value in step-07-multi-tenancy/.dev.vars for local development and with `wrangler secret put BETTER_AUTH_SECRET` for the deployed Worker (see .dev.vars.example).",
+			"BETTER_AUTH_SECRET is missing or shorter than 32 characters. Set a long random value in step-08-semantic-search-pgvector/.dev.vars for local development and with `wrangler secret put BETTER_AUTH_SECRET` for the deployed Worker (see .dev.vars.example).",
 		);
 	}
 	return secret;
@@ -90,7 +90,7 @@ export const ORGANIZATION_OPTIONS = {
 };
 
 export const auth = betterAuth({
-	appName: "learn-mcp-step-07",
+	appName: "learn-mcp-step-08",
 	database: env.AUTH_DB,
 	baseURL: BASE_URL,
 	secret: readSecret(),

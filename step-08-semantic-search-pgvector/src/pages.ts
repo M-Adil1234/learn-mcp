@@ -1,4 +1,4 @@
-﻿import { verifyOAuthQueryParams } from "@better-auth/oauth-provider";
+import { verifyOAuthQueryParams } from "@better-auth/oauth-provider";
 import { auth } from "./auth";
 
 /**
@@ -127,7 +127,7 @@ export function messagePage(options: {
 	return pageShell({
 		title: options.title,
 		body: `<main class="card" id="card">
-  <p class="eyebrow">learn-mcp-step-07</p>
+  <p class="eyebrow">learn-mcp-step-08</p>
   <h1>${escapeHtml(options.heading)}</h1>
   <p>${escapeHtml(options.message)}</p>
   <p class="note"><a href="/">Back to the server page</a></p>
@@ -225,7 +225,7 @@ export async function signInPageResponse(
 		while (card.firstChild) card.removeChild(card.firstChild);
 		var eyebrow = document.createElement("p");
 		eyebrow.className = "eyebrow";
-		eyebrow.textContent = "learn-mcp-step-07";
+		eyebrow.textContent = "learn-mcp-step-08";
 		var heading = document.createElement("h1");
 		heading.textContent = "You are signed in";
 		var text = document.createElement("p");
@@ -290,12 +290,12 @@ export async function signInPageResponse(
 
 	return htmlResponse(
 		pageShell({
-			title: "Sign in - learn-mcp-step-07",
+			title: "Sign in - learn-mcp-step-08",
 			oauthQuery,
 			next,
 			script,
 			body: `<main class="card" id="card">
-  <p class="eyebrow">learn-mcp-step-07</p>
+  <p class="eyebrow">learn-mcp-step-08</p>
   <h1>Sign in or create your account</h1>
   <p>${escapeHtml(intro)}</p>
   <p id="message" class="error" role="alert" hidden></p>
@@ -505,7 +505,7 @@ export function consentPage(input: ConsentPageInput): string {
 		body: `<main class="card" id="card">
   <p class="eyebrow">Connection request</p>
   <h1>Allow ${escapeHtml(clientName)} to connect?</h1>
-  <p>This app wants to connect to your sales data on <strong>learn-mcp-step-07</strong>.</p>
+  <p>This app wants to connect to your sales data on <strong>learn-mcp-step-08</strong>.</p>
   <dl>
     <dt>App</dt><dd>${escapeHtml(clientName)}</dd>
     <dt>Identified by</dt><dd><code>${escapeHtml(clientIdText)}</code></dd>${

@@ -1,0 +1,27 @@
+name: Retrieval eval
+
+# Runs the 12-question retrieval eval offline with the deterministic test
+# embedder. No database, no network and no Cloudflare login are needed.
+# Fails the build if found-in-top-three or correct abstentions drop below the
+# minimums in evals/retrieval.json.
+on:
+  push:
+  pull_request:
+
+jobs:
+  retrieval-eval:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: step-08-semantic-search-pgvector
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: step-08-semantic-search-pgvector/package-lock.json
+      - run: npm ci
+      - run: npm run eval:retrieval
+        env:
+          EMBED_DETERMINISTIC: "1"

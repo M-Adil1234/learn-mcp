@@ -16,7 +16,7 @@ const SEED_TABLES: SeedTable[] = [
 	{ name: "public.categories", columns: ["category_id", "name"] },
 	{
 		name: "public.products",
-		columns: ["product_id", "name", "category_id", "unit_price"],
+		columns: ["product_id", "name", "category_id", "unit_price", "description"],
 	},
 	{
 		name: "public.orders",

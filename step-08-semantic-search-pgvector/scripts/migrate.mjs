@@ -31,7 +31,7 @@ if (missing.length > 0) {
 	console.error(
 		`Missing database URL${missing.length === 1 ? "" : "s"} for ${production ? "production" : "development"}: ${missing
 			.map((target) => target.envName)
-			.join(", ")}. Add them to step-07-multi-tenancy/.dev.vars (see .dev.vars.example) or set them in the environment.`,
+			.join(", ")}. Add them to step-08-semantic-search-pgvector/.dev.vars (see .dev.vars.example) or set them in the environment.`,
 	);
 	process.exit(1);
 }
@@ -49,7 +49,7 @@ async function migrate(label, connectionString) {
 	await client.connect();
 	try {
 		await client.query(
-			"SELECT pg_advisory_lock(hashtext('learn-mcp-step-07-migrations'))",
+			"SELECT pg_advisory_lock(hashtext('learn-mcp-step-08-migrations'))",
 		);
 		await client.query(
 			`CREATE TABLE IF NOT EXISTS public.schema_migrations (
@@ -88,7 +88,7 @@ async function migrate(label, connectionString) {
 		);
 	} finally {
 		await client
-			.query("SELECT pg_advisory_unlock(hashtext('learn-mcp-step-07-migrations'))")
+			.query("SELECT pg_advisory_unlock(hashtext('learn-mcp-step-08-migrations'))")
 			.catch(() => {});
 		await client.end().catch(() => {});
 	}

@@ -472,7 +472,7 @@ describe("cross-tenant attempts through tools, resources and prompts", () => {
 		const listed = await rpcWithToken(alice.caller, "tools/list", {});
 		expect(listed.status).toBe(200);
 		const tools = listed.body.result?.tools ?? [];
-		expect(tools.length).toBeGreaterThanOrEqual(12);
+		expect(tools.length).toBeGreaterThanOrEqual(15);
 		for (const tool of tools) {
 			const schema = tool.inputSchema as
 				| { properties?: Record<string, unknown>; additionalProperties?: boolean }
@@ -513,6 +513,12 @@ describe("cross-tenant attempts through tools, resources and prompts", () => {
 			{ name: "update_company_settings", args: { currency: "USD" } },
 			{ name: "invite_member", args: { email: `extra-${suffix}@example.com` } },
 			{ name: "remove_member", args: { memberId: bobMemberId } },
+			{ name: "search_sales_policy", args: { question: "Can I offer a discount?" } },
+			{ name: "find_products", args: { need: "cloud storage" } },
+			{
+				name: "add_policy_document",
+				args: { document_id: "extra-policy.md", content: "1. A rule." },
+			},
 		];
 		expect(toolCalls.map((call) => call.name).sort()).toEqual(
 			[
@@ -528,6 +534,9 @@ describe("cross-tenant attempts through tools, resources and prompts", () => {
 				"list_company_members",
 				"invite_member",
 				"remove_member",
+				"search_sales_policy",
+				"find_products",
+				"add_policy_document",
 			].sort(),
 		);
 
@@ -1077,6 +1086,10 @@ describe("company settings, roles and membership", () => {
 			{ name: "list_company_members", args: {} },
 			{ name: "invite_member", args: { email: `carol-invite-${suffix}@example.com` } },
 			{ name: "remove_member", args: { memberId: aliceMemberId } },
+			{
+				name: "add_policy_document",
+				args: { document_id: "member-blocked.md", content: "1. Must not save." },
+			},
 		];
 		for (const call of deniedCalls) {
 			const result = await callTool(carolCaller, call.name, call.args);

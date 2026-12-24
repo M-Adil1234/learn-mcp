@@ -2,7 +2,7 @@ import { env } from "cloudflare:workers";
 import { auth } from "./auth";
 import { escapeHtml, htmlResponse, messagePage, pageShell } from "./pages";
 
-const APP_LABEL = "learn-mcp-step-07";
+const APP_LABEL = "learn-mcp-step-08";
 
 type SessionData = NonNullable<Awaited<ReturnType<typeof auth.api.getSession>>>;
 

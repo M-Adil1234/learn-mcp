@@ -323,7 +323,11 @@ as company A and tries to reach company B through every path:
 
 Every cross-tenant attempt in the tenancy suite fails as required; the suite
 also reaches company B through its own tools, resources and prompts to prove the
-enterprise database path works and stays separate.
+enterprise database path works and stays separate. The suite also covers the
+live-tested browser form case: acceptance page headers use
+`Referrer-Policy: same-origin`, a same-origin form POST with `Origin: null` is
+accepted only with `Sec-Fetch-Site: same-origin`, and an opaque cross-site POST
+is refused.
 
 ## 8. How to confirm which database each company's queries reached
 

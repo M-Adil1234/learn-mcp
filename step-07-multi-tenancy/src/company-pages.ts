@@ -9,6 +9,13 @@ type SessionData = NonNullable<Awaited<ReturnType<typeof auth.api.getSession>>>;
 function sameOriginOrAllowed(request: Request, url: URL): boolean {
 	const origin = request.headers.get("origin");
 	if (!origin) return true;
+	// Privacy modes can turn a same-origin form POST's Origin into the opaque
+	// value "null" (e.g. Chrome under Referrer-Policy: no-referrer). The
+	// browser-controlled Sec-Fetch-Site header still proves same-origin then;
+	// a cross-site POST sends Sec-Fetch-Site: cross-site or omits it.
+	if (origin === "null") {
+		return request.headers.get("sec-fetch-site") === "same-origin";
+	}
 	try {
 		return new URL(origin).origin === url.origin;
 	} catch {

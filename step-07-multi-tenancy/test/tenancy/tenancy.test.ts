@@ -1243,6 +1243,13 @@ describe("company settings, roles and membership", () => {
 			{ headers: { origin: "https://evil.example" } },
 		);
 		expect(crossSite.status).toBe(403);
+		// An opaque Origin without a same-origin browser proof is refused too.
+		const opaqueCrossSite = await henry.browser.postForm(
+			"/accept-invitation",
+			{ invitationId: invitation.invitationId },
+			{ headers: { origin: "null", "sec-fetch-site": "cross-site" } },
+		);
+		expect(opaqueCrossSite.status).toBe(403);
 		const stillPending = await env.AUTH_DB.prepare(
 			"SELECT status FROM invitation WHERE id = ?",
 		)
@@ -1265,14 +1272,21 @@ describe("company settings, roles and membership", () => {
 			headers: { accept: "text/html" },
 		});
 		expect(page.status).toBe(200);
+		expect(page.headers.get("referrer-policy")).toBe("same-origin");
 		const pageHtml = await page.text();
+		expect(pageHtml).toContain('<meta name="referrer" content="same-origin">');
 		expect(pageHtml).toContain("Accept invitation");
 		expect(pageHtml).toContain("Alice Admin");
 		expect(pageHtml).toContain(">member<");
 
-		const accepted = await henry.browser.postForm("/accept-invitation", {
-			invitationId: invitation.invitationId,
-		});
+		// A same-origin browser POST whose Origin arrives opaque ("null") is
+		// accepted only with Sec-Fetch-Site: same-origin (the fallback the guard
+		// keeps for privacy modes that rewrite Origin on form submissions).
+		const accepted = await henry.browser.postForm(
+			"/accept-invitation",
+			{ invitationId: invitation.invitationId },
+			{ headers: { origin: "null", "sec-fetch-site": "same-origin" } },
+		);
 		expect(accepted.status).toBe(200);
 		const acceptedHtml = await accepted.text();
 		expect(acceptedHtml).toContain("You joined");

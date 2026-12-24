@@ -585,7 +585,9 @@ describe("sign-in and consent pages", () => {
 		);
 		expect(page.headers.get("x-frame-options")).toBe("DENY");
 		expect(page.headers.get("x-content-type-options")).toBe("nosniff");
-		expect(page.headers.get("referrer-policy")).toBe("no-referrer");
+		// `same-origin` keeps our form POSTs' real Origin (no-referrer makes
+		// Chrome send Origin: null) while still sending no referrer off-site.
+		expect(page.headers.get("referrer-policy")).toBe("same-origin");
 		expect(page.headers.get("cache-control")).toBe("no-store");
 
 		const html = await page.text();

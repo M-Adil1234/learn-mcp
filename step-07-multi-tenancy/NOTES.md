@@ -162,8 +162,15 @@ reconnect. Full narrative and results are in `TENANCY.md`.
 - Production Neon migrations applied to both branches: 9 applied, 0 pending
   (including `009_company_settings.sql`).
 - Worker deployed: `https://learn-mcp-step-07.adil-mcp.workers.dev`, version
-  `b9777d23-ca40-4c07-83f2-c362b22248a7`, secret `BETTER_AUTH_SECRET` set
+  `00a74027-0376-450e-a342-19475e2f73f8`, secret `BETTER_AUTH_SECRET` set
   (Worker secret list shows it; value never committed).
+- Live-test bug fixed and redeployed: HTML pages used
+  `Referrer-Policy: no-referrer`, so Chrome submitted the invitation form with
+  `Origin: null` and the same-origin guard refused it as "from another site".
+  Pages now send `Referrer-Policy: same-origin` (header and meta) and the guard
+  accepts `Origin: null` only with browser-controlled `Sec-Fetch-Site:
+  same-origin`; cross-site posts are still refused. `test/auth.test.ts` and
+  `test/tenancy/tenancy.test.ts` cover the header and both cases.
 - Live checks:
   - `GET /mcp` (HTML) → `200`, status page lists the tenant tools alongside
     `list_my_companies`, `get_company_settings`, `invite_member`, Hyperdrive

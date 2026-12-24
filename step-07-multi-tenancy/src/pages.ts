@@ -12,7 +12,11 @@ const PAGE_HEADERS: Record<string, string> = {
 	"cache-control": "no-store",
 	"content-security-policy":
 		"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; img-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
-	"referrer-policy": "no-referrer",
+	// `same-origin` (not `no-referrer`): browsers send `Origin: null` on form
+	// POSTs when the policy is `no-referrer`, which breaks our same-origin form
+	// guard. `same-origin` keeps the real Origin on our own forms and still
+	// sends no referrer to other sites (external links also use noreferrer).
+	"referrer-policy": "same-origin",
 	"x-content-type-options": "nosniff",
 	"x-frame-options": "DENY",
 };
@@ -92,7 +96,7 @@ export function pageShell(options: {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="referrer" content="no-referrer">
+<meta name="referrer" content="same-origin">
 <title>${escapeHtml(options.title)}</title>
 <style>
 ${PAGE_CSS}

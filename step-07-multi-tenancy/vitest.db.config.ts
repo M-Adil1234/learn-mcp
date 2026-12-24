@@ -32,7 +32,9 @@ export default defineConfig({
 		// Database tests share the Postgres databases, so run them in order in a
 		// single worker rather than in parallel.
 		fileParallelism: false,
-		testTimeout: 60000,
-		hookTimeout: 60000,
+		// Each check opens fresh Neon connections and can hit branch wake-up
+		// latency; keep the per-test timeout generous so a slow start is not a fail.
+		testTimeout: 120000,
+		hookTimeout: 120000,
 	},
 });

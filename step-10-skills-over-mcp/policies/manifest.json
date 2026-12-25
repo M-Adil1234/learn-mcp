@@ -1,0 +1,14 @@
+{
+  "companies": [
+    {
+      "orgId": "stockroom-demo",
+      "name": "Stockroom Demo",
+      "tier": "shared"
+    },
+    {
+      "orgId": "stockroom-enterprise",
+      "name": "Stockroom Enterprise",
+      "tier": "enterprise"
+    }
+  ]
+}

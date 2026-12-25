@@ -1,0 +1,82 @@
+{
+  "threshold": 0.6,
+  "topK": 3,
+  "minimums": {
+    "foundInTop3": 10,
+    "correctAbstentions": 2
+  },
+  "questions": [
+    {
+      "id": "demo-discount-new-customer",
+      "company": "stockroom-demo",
+      "question": "How much discount can a sales representative offer a new customer on their first annual subscription?",
+      "expected": { "document": "discount-policy.md", "line": 1 }
+    },
+    {
+      "id": "demo-return-unopened",
+      "company": "stockroom-demo",
+      "question": "If a customer sends back unopened software, how many days do they have to get a full refund?",
+      "expected": { "document": "returns-policy.md", "line": 1 }
+    },
+    {
+      "id": "demo-late-fee",
+      "company": "stockroom-demo",
+      "question": "What late fee applies when an invoice is unpaid after 30 days past due?",
+      "expected": { "document": "credit-terms.md", "line": 3 }
+    },
+    {
+      "id": "demo-digital-refund",
+      "company": "stockroom-demo",
+      "question": "Can a digital subscription be refunded within 7 days if the account was never used?",
+      "expected": { "document": "returns-policy.md", "line": 3 }
+    },
+    {
+      "id": "demo-defective-shipping",
+      "company": "stockroom-demo",
+      "question": "Who pays the return shipping when an item is defective?",
+      "expected": { "document": "returns-policy.md", "line": 4 }
+    },
+    {
+      "id": "demo-off-topic",
+      "company": "stockroom-demo",
+      "question": "What is the company policy on bringing pets into the office?",
+      "expected": "abstain"
+    },
+    {
+      "id": "enterprise-discount-new-customer",
+      "company": "stockroom-enterprise",
+      "question": "What discount may a sales representative offer a new customer on their first annual subscription?",
+      "expected": { "document": "discount-policy.md", "line": 1 }
+    },
+    {
+      "id": "enterprise-discount-approval",
+      "company": "stockroom-enterprise",
+      "question": "Whose written approval is needed for a discount above 10%?",
+      "expected": { "document": "discount-policy.md", "line": 3 }
+    },
+    {
+      "id": "enterprise-return-unopened",
+      "company": "stockroom-enterprise",
+      "question": "What is the return window for unopened software or hardware to get a full refund?",
+      "expected": { "document": "returns-policy.md", "line": 1 }
+    },
+    {
+      "id": "enterprise-credit-hold",
+      "company": "stockroom-enterprise",
+      "question": "When does an order get placed on credit hold?",
+      "expected": { "document": "credit-terms.md", "line": 4 }
+    },
+    {
+      "id": "enterprise-early-payment",
+      "company": "stockroom-enterprise",
+      "question": "If we pay an invoice early, what settlement discount do we get?",
+      "expected": { "document": "credit-terms.md", "line": 5 }
+    },
+    {
+      "id": "enterprise-off-topic",
+      "company": "stockroom-enterprise",
+      "question": "How many vacation days do employees get each year?",
+      "expected": "abstain"
+    }
+  ]
+}

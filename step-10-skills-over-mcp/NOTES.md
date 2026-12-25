@@ -253,17 +253,29 @@ Skills over MCP is a Beta extension. Support status checked on 2026-12-25:
   enable it on Team plans; Enterprise to follow). Availability can differ by
   account and rollout.
 
-Because native skill approval/use could not be captured in a signed-in Claude
-or ChatGPT session from this environment, **no new `claude.png` or `chatgpt.png`
-showing the skills picker or approval prompt is committed for Step 10**. This
-section is the client-support note allowed by the checklist instead. The Step
-09 screenshots (`../step-09-generative-ui-mcp-apps/claude.png` and
-`chatgpt.png`) show the same server's tools and widgets working in Claude and
-ChatGPT, and the live OAuth protocol checks above verify the Skills extension,
-private cache hints, per-company isolation and digest changes end to end. If a
-client does not support the Skills extension yet, it still receives the 17
-tools, widgets and settings resource; the tools' descriptions remain
-self-contained.
+Live client screenshots from 2026-12-25 are committed in this folder:
+
+- `claude.png` — claude.ai connected to Step 10: the sales review prompt ran
+  `get_sales_summary` and `list_orders`, rendered the `SalesChart` and
+  `OrdersTable` widgets, and wrote the review. When asked about the company
+  playbook, Claude replied that it could not read the company playbook and
+  found no playbook skill to open.
+- `chatgpt.png` and `chatgpt-2.png` — ChatGPT connected to Step 10: it ran the
+  monthly sales review, rendered the Sales-by-customer chart, summarised the
+  results, and when asked about the playbook reported that the
+  `company-playbook` skill was not available to retrieve.
+
+Both sessions therefore show the rest of the server working in Claude and
+ChatGPT, while neither session exposed the Skills over MCP extension yet (the
+Beta availability in the matrix and README above). This section is the
+client-support note allowed by the checklist. The server itself still
+advertises the extension (`server/discover` reports
+`capabilities.extensions` = `{"io.modelcontextprotocol/skills":{}}`), and the
+live OAuth checks above confirm `skills/list`, `skills/get` and
+`resources/read` return both skills with `cacheScope: "private"` and that
+permissions and digests follow each company's settings. Clients without Skills
+still receive the 17 tools, widgets and settings resource; tool descriptions
+stay useful without the skill.
 
 ### What to expect when testing in each client
 
@@ -331,14 +343,15 @@ Outline for the up-to-five-minute defence:
       served only to that company through `skills/list`, `skills/get` and
       `resources/read`; per-company results use `cacheScope: "private"`.
 - [x] Claude / ChatGPT support status recorded above from the client support
-      matrix; skills not natively captured, so the support note is included
-      instead of new `claude.png`/`chatgpt.png`; the rest of the server's tools
-      and widgets still work there (Step 09 screenshots).
+      matrix and real sessions: `claude.png`, `chatgpt.png` and `chatgpt-2.png`
+      show the tools and widgets working in both; neither session exposed the
+      Skills extension, so `company-playbook` could not be loaded there and the
+      support note above covers the Skills exception.
 - [ ] Project defence recorded (up to five minutes) and its link added to this
       NOTES.md.
 - [x] Client-support note recorded under "Client support and screenshots"
-      (in place of new skills screenshots; the README allows a support note
-      where the extension is not available in the clients yet).
+      (README allows a support note where the extension is not available in
+      the clients yet).
 - [x] `NOTES.md` starts with this step's live `/mcp` URL.
 - [x] `NOTES.md` ends with three reflection lines.
 - [x] Tagged `step-10-done` and pushed.

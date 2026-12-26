@@ -311,8 +311,7 @@ Practice: 1 B, 2 C, 3 D, 4 B, 5 C, 6 A, 7 D, 8 B, 9 C, 10 A, 11 C, 12 A, 13 A, 1
 
 ## Project defence
 
-Recording link: _pending — add the learner's recording link here before
-submitting._
+Defence video: https://youtu.be/b_9dI16wBI4 (public, opens without signing in; checked 2026-12-26).
 
 Outline for the up-to-five-minute defence:
 
@@ -347,17 +346,18 @@ Outline for the up-to-five-minute defence:
       show the tools and widgets working in both; neither session exposed the
       Skills extension, so `company-playbook` could not be loaded there and the
       support note above covers the Skills exception.
-- [ ] Project defence recorded (up to five minutes) and its link added to this
-      NOTES.md.
+- [x] Project defence recorded (up to five minutes) and its link added to this
+      NOTES.md: https://youtu.be/b_9dI16wBI4.
 - [x] Client-support note recorded under "Client support and screenshots"
       (README allows a support note where the extension is not available in
       the clients yet).
 - [x] `NOTES.md` starts with this step's live `/mcp` URL.
 - [x] `NOTES.md` ends with three reflection lines.
 - [x] Tagged `step-10-done` and pushed.
-- [ ] Google Form updated with the fork URL
-      `https://github.com/M-Adil1234/learn-mcp`, last step `10`, and Step 10
-      live URL `https://learn-mcp-step-10.adil-mcp.workers.dev/mcp`.
+- [x] Google Form updated on 2026-12-26 with the fork URL
+      `https://github.com/M-Adil1234/learn-mcp`, last step `10`, Step 10 live
+      URL `https://learn-mcp-step-10.adil-mcp.workers.dev/mcp`, and defence
+      video `https://youtu.be/b_9dI16wBI4`.
 
 ## Reflection
 

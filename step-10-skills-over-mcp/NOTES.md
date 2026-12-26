@@ -361,6 +361,6 @@ Outline for the up-to-five-minute defence:
 
 ## Reflection
 
-I learned how Skills over MCP lets one server ship a shared procedural playbook and a per-company playbook as versioned skill files, with file digests and private cache scope keeping approvals and tenant data separate.
-The hardest part was rebuilding the caller's playbook safely on every request while following the Neon Free branch limit; I got past it by resolving the tenant only from the verified token, testing every list/get/read path for cross-company leaks, and moving Step 10 to a second free Neon project instead of deleting branches that earlier steps still need.
-Next, I want to learn how per-user durable state in Step 11 and real client-side skill approval flows in Claude and ChatGPT behave once Skills support is generally available.
+- What I learned: Skills over MCP lets one server ship a shared procedural playbook and a per-company playbook as versioned skill files, with file digests and private cache scope keeping approvals and tenant data separate.
+- What was hard, and how I got past it: rebuilding the caller's playbook safely on every request while following the Neon Free branch limit; I got past it by resolving the tenant only from the verified token, testing every list/get/read path for cross-company leaks, and moving Step 10 to a second free Neon project instead of deleting branches that earlier steps still need.
+- What I will learn next on my own: how per-user durable state in Step 11 and real client-side skill approval flows in Claude and ChatGPT behave once Skills support is generally available.
